@@ -23,3 +23,9 @@
 /obrigado/* /obrigado-lc042026/:splat 301
 /pvformacaopczlc032026v1v1 /pv-lc042026-fpczv1/ 301
 /pvformacaopczlc032026v1v1/* /pv-lc042026-fpczv1/:splat 301
+
+# Black November encerrada (carrinho fechou 30/11/2026 23:59; pedido da equipe em 01/12).
+# 302 (temporário) de propósito: a página continua inteira na pasta pv-lc042026-fpczv1/ para o debrief.
+# Para ver de novo, basta apagar estas 2 linhas e publicar. Cópia em imagem/PDF: .bkp/2026-12-01-debrief-black-november/
+/pv-lc042026-fpczv1 / 302
+/pv-lc042026-fpczv1/* / 302
