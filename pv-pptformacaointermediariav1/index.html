@@ -1,5 +1,566 @@
 <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Formação Intermediária | Dra. Lulma</title>
+<meta name="theme-color" content="#0C0B0A"/>
+<link rel="preload" href="/pv-pptformacaointermediariav1/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/fontes/inter.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="/pv-pptformacaopczv2/dra-recorte.webp" as="image"/>
+<script>(function(w,d){w.dataLayer=w.dataLayer||[];var ok=false;function gtm(){if(ok)return;ok=true;w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-MCPSS89T';d.head.appendChild(j);['scroll','touchstart','pointerdown','keydown','mousemove'].forEach(function(e){w.removeEventListener(e,gtm,{passive:true})})}['scroll','touchstart','pointerdown','keydown','mousemove'].forEach(function(e){w.addEventListener(e,gtm,{passive:true,once:true})});w.addEventListener('load',function(){setTimeout(gtm,2000)})})(window,document);</script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fontes/inter.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/pv-pptformacaointermediariav1/fonts/instrument.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/pv-pptformacaointermediariav1/fonts/instrument-italic.woff2) format('woff2')}
+:root{
+  --ink:#0C0B0A;--ink-2:#15130F;--ink-3:#1D1A16;
+  --ivory:#F4EDE2;--ivory-2:#EAE0CF;
+  --champ:#D5B48D;--champ-hi:#EED6B4;--champ-lo:#9C7A52;
+  --mute-d:#A9A196;--mute-l:#6A6157;
+  --line-d:rgba(244,237,226,.1);--line-l:rgba(12,11,10,.12);--line-c:rgba(213,180,141,.35);
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --champ-grad:linear-gradient(110deg,#F1DCBC 0%,#D5B48D 40%,#EBD0AA 60%,#A9845A 100%);
+  --wrap:1200px;--pad:clamp(80px,10vw,140px);--ease:cubic-bezier(.2,.7,.15,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-size:clamp(.96rem,.92rem + .2vw,1.06rem);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@supports (overflow:clip){body{overflow-x:clip}}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;font-weight:400}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.ico{width:1em;height:1em;flex-shrink:0;display:inline-block}
+.serif{font-family:var(--serif)}
+.it{font-style:italic}
+.champ{color:var(--champ)}
+.champ-text{background:var(--champ-grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s ease-in-out infinite}
+@keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.4);opacity:0}}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.16) translate(-2%,-2%)}}
+@keyframes sheen{0%{transform:translateX(-120%) skewX(-18deg)}60%,100%{transform:translateX(320%) skewX(-18deg)}}
 
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Formação Intermediária | Dra. Lulma</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#090909;color:#eeeae4;font:16px/1.65 Arial,sans-serif}main{overflow:hidden}section{padding:64px 24px;border-bottom:1px solid #292724} .wrap{max-width:960px;margin:auto}header{padding:22px 24px;border-bottom:1px solid #292724}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}small,.muted{color:#aaa6a0}h1,h2,h3,p{margin:0 0 16px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(27px,4vw,39px)}h3{font-size:18px}strong,.accent{color:#d5b48d}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d5b48d}.hero{padding:80px 24px}.split{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}.placeholder{border:1px dashed #554a3e;border-radius:12px;min-height:300px;display:grid;place-items:center;text-align:center;color:#a49b90;padding:24px}.cta{display:inline-block;background:#d5b48d;color:#17120e;text-decoration:none;font-weight:bold;font-size:13px;letter-spacing:.4px;padding:16px 22px;border-radius:5px;text-align:center;border:0;cursor:pointer}.cta:hover{background:#e2c6a7}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.two{grid-template-columns:repeat(2,1fr)}.card{background:#111;border:1px solid #302d29;border-radius:9px;padding:20px}.metric{font:34px Georgia,serif;color:#d5b48d}.bar{height:8px;background:#444;border-radius:5px;margin:8px 0 24px}.bar.new{background:#c6a37d;width:45.584%}.center{text-align:center}.offer{max-width:620px;margin:auto}.price{font:clamp(38px,7vw,58px) Georgia,serif;color:#d5b48d}.check{list-style:none;padding:0}.check li{padding:8px 0;border-bottom:1px solid #292724}.check li:before{content:'✓';color:#d5b48d;margin-right:12px}details{border-bottom:1px solid #35312c;padding:15px 0}summary{cursor:pointer;font-weight:600}details p{margin:12px 0 0;color:#c6c2bc}.note{font-size:12px;color:#aaa6a0}.sticky{display:none}footer{padding:28px;text-align:center;color:#aaa6a0;font-size:13px}@media(max-width:650px){section,.hero{padding:40px 20px}.split,.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr 1fr}.card{padding:14px}.metric{font-size:26px}.placeholder{min-height:180px}header .wrap{display:block}header small{display:block}.cta{width:100%}.sticky{display:block;position:fixed;bottom:0;left:0;right:0;padding:10px;background:#090909;border-top:1px solid #333;z-index:5}footer{padding-bottom:90px}}.procedure{padding:0;overflow:hidden}.procedure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.procedure-name{padding:14px 16px;font-weight:600}.procedure-name small{display:block;font-weight:400;font-size:11px;margin-top:4px}@media(max-width:650px){.procedure{padding:0}} .portrait{width:100%;max-height:480px;object-fit:cover;object-position:top;border-radius:8px}.hero h1{font-size:clamp(28px,3.5vw,43px)}.curriculum{margin-top:56px}.photo-ref{display:grid;place-items:center;aspect-ratio:16/9;background:#1b1917;color:#d5b48d;text-align:center;font-size:13px;text-decoration:none;padding:12px}.contacts{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}.contacts a{color:#d5b48d}.procedure-name{min-height:65px}.photo-ref:hover{text-decoration:underline}</style></head><body><header><div class="wrap"><div>Dra. Lulma Bhering <span class="accent">| Pequenas Cirurgias</span></div><small>CRM-MG 71176 · RQE 50890</small></div></header><main>
-<section class="hero"><div class="wrap"><div><h1>Médico, se o investimento foi o que impediu você de ingressar na Black November das Pequenas Cirurgias que fiz em novembro, veja esta nova oportunidade.</h1><p>Liberei a minha <strong>Formação Intermediária em Pequenas Cirurgias</strong>, 100% focada na técnica cirúrgica, por menos da metade do valor da Black November.</p><a class="cta" href="#oferta">CLIQUE AQUI E FAÇA A SUA INSCRIÇÃO</a></div></div></section>
-<section><div class="wrap"><h2>Você não precisa começar pela formação mais completa.</h2><p>Minha proposta é oferecer um caminho mais acessível para você desenvolver suas habilidades nas Pequenas Cirurgias, com aulas on-line e meu suporte diário para dúvidas durante um ano.</p><div class="grid"><div class="card">✓ Mais de 60 videoaulas</div><div class="card">✓ 1 ano de acesso</div><div class="card">✓ 1 ano de suporte diário</div><div class="card">✓ Certificado de conclusão</div><div class="card">✓ Atualizações sem custo</div><div class="card">✓ 7 dias de garantia</div></div><p class="muted" style="margin-top:24px">E, no futuro, você poderá aproveitar uma condição especial para migrar para a Formação Completa.</p></div></section><section><div class="wrap"><p class="eyebrow">Formação Intermediária</p><h2>O que você vai aprender?</h2><p>Da preparação do procedimento ao pós-operatório, com treinamento de suturas e demonstrações de pequenas cirurgias em pacientes reais.</p><div class="grid"><div class="card procedure"><a class="photo-ref" href="https://dermnetnz.org/images?query=Epidermoid%20cyst" rel="noopener" target="_blank">Consultar referência clínica ↗</a><div class="procedure-name">Exérese de cisto epidérmico</div></div><div class="card procedure"><a class="photo-ref" href="https://dermnetnz.org/images?query=Lipoma" rel="noopener" target="_blank">Consultar referência clínica ↗</a><div class="procedure-name">Exérese de lipoma</div></div><div class="card procedure"><a class="photo-ref" href="https://dermnetnz.org/images?query=Split%20earlobe" rel="noopener" target="_blank">Consultar referência clínica ↗</a><div class="procedure-name">Lobuloplastia de orelha</div></div><div class="card procedure"><a class="photo-ref" href="https://dermnetnz.org/images?query=Melanocytic%20naevus" rel="noopener" target="_blank">Consultar referência clínica ↗</a><div class="procedure-name">Exérese e biópsia de nevo</div></div><div class="card procedure"><a class="photo-ref" href="https://dermnetnz.org/images?query=Skin%20tag" rel="noopener" target="_blank">Consultar referência clínica ↗</a><div class="procedure-name">Shaving de acrocórdons</div></div><div class="card procedure"><a class="photo-ref" href="https://dermnetnz.org/images?query=Cherry%20angioma" rel="noopener" target="_blank">Consultar referência clínica ↗</a><div class="procedure-name">Eletrocauterização de nevo rubi</div></div><div class="card procedure"><a class="photo-ref" href="https://dermnetnz.org/images?query=Seborrhoeic%20keratosis" rel="noopener" target="_blank">Consultar referência clínica ↗</a><div class="procedure-name">Exérese de ceratose seborreica</div></div><div class="card procedure"><a class="photo-ref" href="https://dermnetnz.org/images?query=Keloid" rel="noopener" target="_blank">Consultar referência clínica ↗</a><div class="procedure-name">Infiltração em queloide</div></div><div class="card procedure"><a class="photo-ref" href="https://dermnetnz.org/images?query=Ingrown%20nail" rel="noopener" target="_blank">Consultar referência clínica ↗</a><div class="procedure-name">Cantoplastia / unha encravada do quinto quirodáctilo</div></div></div><p class="note" style="margin-top:12px">Área reservada para fotografias autorizadas dos procedimentos. Os links são referências externas para seleção das imagens pelo webdesigner.</p><p style="margin-top:24px">Para médicos que estão começando do zero ou já realizam pequenas cirurgias e desejam refinar suas técnicas.</p></div><div class="wrap curriculum"><div class="wrap"><p class="eyebrow">Conteúdo programático</p><h2>Conheça a grade da formação intermediária</h2><p class="muted">Clique em cada módulo para expandir.</p><details><summary>Módulo 01 — Boas-vindas — comece aqui</summary><p>Orientações iniciais; como será o suporte; informações importantes.</p></details><details><summary>Módulo 02 — Materiais — por onde começar</summary><p>Instrumentos cirúrgicos básicos; autoclave e testes; foco; headlight; demonstrativo de materiais; eletrocautério.</p></details><details><summary>Módulo 03 — Burocracias que a faculdade e residência não ensinam</summary><p>POPs; termo de consentimento; prontuário eletrônico.</p></details><details><summary>Módulo 04 — Introdução à precificação</summary><p>Precificação padrão ouro e precificação na prática.</p></details><details><summary>Módulo 05 — O pré-operatório</summary><p>Cuidados pré-operatórios; idosos, crianças e gestantes.</p></details><details><summary>Módulo 06 — O intra-operatório</summary><p>Assepsia, degermação e antissepsia; infiltrações; bloqueios anestésicos; diérese, hemostasia e síntese; identificação de peças na biópsia; descrição cirúrgica; escolha do fio.</p></details><details><summary>Módulo 07 — “T” de treinar!</summary><p>Ponto simples, intradérmico, em X, chuleio, Donatti, sutura contínua ancorada e retirada de sutura contínua.</p></details><details><summary>Módulo 08 — Cirurgias reais — passo a passo</summary><p>Exérese de cisto epidérmico; lobuloplastia; exérese de DPN; exérese e biópsia de nevo; shaving de acrocórdons e fibromas moles; eletrocauterização de nevo rubi; exérese de ceratose seborreica; infiltração de corticoide em queloide; exérese de lipoma no antebraço; cantoplastia/unha encravada do quinto quirodáctilo.</p></details><details><summary>Módulo 09 — O pós-operatório</summary><p>Cuidados e complicações; seromas e hematomas; cicatrização; alta ambulatorial; retirada de pontos em pacientes reais.</p></details><details><summary>Módulo 11 — Conclusão e certificado</summary><p>Conclusão da formação e certificado.</p></details></div></div></section><section><div class="wrap"><p class="eyebrow">Compare o investimento</p><h2>Menos da metade do investimento da Black November.</h2><p class="muted">Uma formação mais enxuta, com foco na técnica cirúrgica.</p><div class="card"><div>Combo da Black November</div><div class="metric" style="color:#eeeae4">R$ 5.697,00</div><div class="bar"></div><div>Formação Intermediária</div><div class="metric">R$ 2.597,00</div><div class="bar new"></div><div class="grid two"><div class="card">Diferença de investimento<div class="metric">R$ 3.100,00</div></div><div class="card">Investimento menor<div class="metric">54,4%</div></div></div><p class="note" style="margin-top:16px">Comparação entre produtos distintos, pelos valores à vista. A Formação Intermediária não inclui o combo nem acesso vitalício.</p></div></div></section><section id="oferta"><div class="wrap center"><p class="eyebrow">Sua nova oportunidade</p><h2>Comece agora.</h2><div class="card offer"><h3>Formação On-line Intermediária em Pequenas Cirurgias</h3><ul class="check" style="text-align:left"><li>100% on-line</li><li>Mais de 60 videoaulas</li><li>1 ano de acesso</li><li>1 ano de suporte diário</li><li>Certificado de conclusão</li><li>Atualizações sem custo</li><li>7 dias de garantia</li></ul><p>12 parcelas de</p><div class="price">R$ 268,59</div><p>ou <strong>R$ 2.597,00 à vista</strong></p><p><strong>Menos que o valor de 3 plantões.*</strong></p><button class="cta" onclick="alert('Protótipo: inserir o link oficial de checkout antes de publicar.')">CLIQUE AQUI E FAÇA A SUA INSCRIÇÃO</button></div></div></section><section><div class="wrap"><div><p class="eyebrow">Quem sou eu</p><h2>Dra. Lulma Bhering</h2><p>Sou médica formada pela Universidade Federal de Juiz de Fora (UFJF) em 2016, com residência em Cirurgia Geral pelo Hospital Regional João Penido (Fhemig).</p><p>Com mais de 3.000 Pequenas Cirurgias realizadas, transformei minha carreira e me dedico a capacitar médicos a dominarem essa área.</p><p>Sou criadora do Treinamento Completo de Pequenas Cirurgias e preceptora em Urgência e Emergência.</p><p class="muted">CRM-MG 71176 | RQE 50890</p></div></div></section><section><div class="wrap center"><h2>Ainda está com dúvida?</h2><p>Aperte o botão abaixo e chame a minha equipe.</p><a class="cta" href="https://wa.me/5532999421822?text=Ol%C3%A1%2C%20estou%20com%20d%C3%BAvida%20sobre%20a%20Forma%C3%A7%C3%A3o%20Intermedi%C3%A1ria%20em%20Pequenas%20Cirurgias%20da%20Dra.%20Lulma." rel="noopener" target="_blank">Chamar equipe</a><p style="margin-top:28px"><strong>Confie apenas em nossos números oficiais:</strong></p><div class="contacts"><a href="https://wa.me/5532999421822?text=Ol%C3%A1%2C%20estou%20com%20d%C3%BAvida%20sobre%20a%20Forma%C3%A7%C3%A3o%20Intermedi%C3%A1ria%20em%20Pequenas%20Cirurgias%20da%20Dra.%20Lulma." rel="noopener" target="_blank">32 9 9942-1822</a><a href="https://wa.me/5532998430482?text=Ol%C3%A1%2C%20estou%20com%20d%C3%BAvida%20sobre%20a%20Forma%C3%A7%C3%A3o%20Intermedi%C3%A1ria%20em%20Pequenas%20Cirurgias%20da%20Dra.%20Lulma." rel="noopener" target="_blank">32 9 9843-0482</a><a href="https://wa.me/5532998426276?text=Ol%C3%A1%2C%20estou%20com%20d%C3%BAvida%20sobre%20a%20Forma%C3%A7%C3%A3o%20Intermedi%C3%A1ria%20em%20Pequenas%20Cirurgias%20da%20Dra.%20Lulma." rel="noopener" target="_blank">32 9 9842-6276</a></div></div></section><section><div class="wrap center offer"><h2>Colega, esta é uma nova oportunidade que eu fiz para você que não teve condições de investir na Black November em novembro.</h2><a class="cta" href="#oferta">Clique aqui e entre antes que essa nova oportunidade saia do ar</a></div></section></main><footer>Dra. Lulma Bhering · CRM-MG 71176 · RQE 50890<br/>@dralulmabheringcirurgia</footer><div class="sticky"><a class="cta" href="#oferta">QUERO COMEÇAR NAS PEQUENAS CIRURGIAS</a></div></body></html>
+/* tipografia de seção */
+.sec{position:relative;padding:var(--pad) 0;overflow:hidden}
+.sec--ivory{background:var(--ivory);color:var(--ink)}
+.sec--ink2{background:var(--ink-2)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.74rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--champ);margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.sec--ivory .eyebrow{color:var(--champ-lo)}
+.h2{font-family:var(--serif);font-size:clamp(2.3rem,1.4rem + 3.4vw,4.4rem);line-height:1.02;letter-spacing:-.01em}
+.h2 em{font-style:italic;color:var(--champ)}
+.sec--ivory .h2 em{color:var(--champ-lo)}
+.lead{margin-top:22px;max-width:620px;color:var(--mute-d);font-size:clamp(1rem,.95rem + .3vw,1.16rem);line-height:1.7}
+.sec--ivory .lead{color:var(--mute-l)}
+
+/* botão: pílula marfim com seta que desliza */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 10px 10px 30px;min-height:64px;border-radius:999px;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:700;font-size:clamp(.78rem,.74rem + .2vw,.9rem);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;line-height:1.3;text-align:left;border:0;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--champ-grad);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;z-index:-1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:sheen 4s ease-in-out infinite}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 22px 50px -18px rgba(213,180,141,.6)}
+.btn__go{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:var(--ink);color:var(--ivory);transition:transform .45s var(--ease)}
+.btn__go .ico{width:18px;height:18px}
+.btn:hover .btn__go{transform:rotate(-45deg)}
+.btn--dark{background:var(--ink);color:var(--ivory)}
+.btn--dark .btn__go{background:var(--champ);color:var(--ink)}
+.btn--dark:hover{color:var(--ink)}
+.btn--wa{background:#25D366;color:#04210f}
+.btn--wa .btn__go{background:#04210f;color:#25D366}
+.btn--wa::before{background:#3BE07F}
+
+/* faixa superior */
+.strip{position:relative;z-index:3;border-bottom:1px solid var(--line-c);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute-d)}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.strip b{color:var(--ivory);font-weight:700}
+.strip .champ{font-weight:600}
+
+/* HERO */
+.hero{position:relative;isolation:isolate;padding:clamp(40px,6vw,80px) 0 clamp(70px,8vw,110px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 70% at 78% 40%,rgba(213,180,141,.16),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(213,180,141,.07),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:repeating-linear-gradient(90deg,rgba(244,237,226,.035) 0 1px,transparent 1px calc(100% / 12));pointer-events:none}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(30px,5vw,80px);align-items:center}
+.hero__logo{width:112px;margin-bottom:34px}
+.hero h1{font-family:var(--serif);font-size:clamp(2.05rem,1.1rem + 2.7vw,3.75rem);line-height:1.04;letter-spacing:-.012em}
+.hl{position:relative;display:inline;font-style:italic;color:var(--champ)}
+.hl__wrap{position:relative;display:inline-block}
+.stitch{position:absolute;left:-2%;right:-2%;bottom:-.18em;width:104%;height:.42em;overflow:visible;pointer-events:none}
+.stitch path{fill:none;stroke:var(--champ);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease) .5s}
+.stitch line{stroke:var(--ivory);stroke-width:1.6;stroke-linecap:round;opacity:0;transition:opacity .3s ease}
+.on .stitch path{stroke-dashoffset:0}
+.on .stitch line{opacity:.85}
+.hero__sub{margin-top:30px;max-width:560px;color:#CFC6B9;font-size:clamp(1.02rem,.96rem + .3vw,1.18rem)}
+.hero__sub strong{color:var(--ivory);font-weight:700;background:linear-gradient(transparent 62%,rgba(213,180,141,.35) 62%)}
+.hero .btn{margin-top:38px}
+.hero__media{position:relative;justify-self:end;width:min(100%,460px)}
+.arch{position:relative;aspect-ratio:4/5.3;border-radius:999px 999px 26px 26px;overflow:hidden;background:radial-gradient(70% 55% at 50% 30%,#F6E6CC 0%,#D9BC93 55%,#A9845A 100%)}
+.arch img{position:absolute;left:50%;bottom:0;width:108%;max-width:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,10,.55),transparent 30%);pointer-events:none}
+.ring{position:absolute;inset:-22px -22px auto;aspect-ratio:1;border-radius:50%;border:1px solid var(--line-c);animation:spin 30s linear infinite;pointer-events:none}
+.ring::after{content:"";position:absolute;top:50%;right:-5px;width:9px;height:9px;border-radius:50%;background:var(--champ-hi);box-shadow:0 0 16px 4px rgba(238,214,180,.7)}
+.mini{position:absolute;left:-17%;bottom:7%;width:44%;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;border:4px solid var(--ink);outline:1px solid var(--champ);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);animation:bob 7s ease-in-out infinite}
+.mini img{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+
+/* faixa de sutura (benefícios correndo) */
+.band-clip{position:relative;z-index:2;overflow:hidden;margin-top:-30px;padding:30px 0 40px;margin-bottom:-40px}
+.band{position:relative;z-index:2;background:var(--champ-grad);color:var(--ink);transform:rotate(-1.6deg);margin:0 -20px;padding:18px 0;box-shadow:0 20px 50px -20px rgba(0,0,0,.8);overflow:hidden}
+.band__track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.band__track span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,1.1rem + 1.2vw,2.2rem);line-height:1;white-space:nowrap}
+.band__track svg{width:22px;height:22px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* benefícios (folha técnica) */
+.spec__head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(44px,6vw,70px)}
+.spec__head .lead{margin-top:0}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-l);border-left:1px solid var(--line-l)}
+.spec__it{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:46px;min-height:210px;padding:28px 28px 30px;border-right:1px solid var(--line-l);border-bottom:1px solid var(--line-l);transition:color .45s var(--ease)}
+.spec__it::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:translateY(101%);transition:transform .55s var(--ease)}
+.spec__it:hover{color:var(--ivory)}
+.spec__it:hover::before{transform:none}
+.spec__top{display:flex;justify-content:space-between;align-items:flex-start}
+.spec__ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--champ-lo);color:var(--champ-lo);transition:background .45s,color .45s,border-color .45s}
+.spec__it:hover .spec__ico{background:var(--champ);border-color:var(--champ);color:var(--ink)}
+.spec__ico .ico{width:22px;height:22px}
+.spec__n{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--champ-lo)}
+.spec__it p{font-family:var(--serif);font-size:clamp(1.6rem,1.2rem + 1.1vw,2.2rem);line-height:1.08}
+.future{display:flex;align-items:center;gap:26px;margin-top:clamp(40px,5vw,60px)}
+.future__line{flex:1;height:1px;background:var(--line-l);position:relative;overflow:hidden}
+.future__line::after{content:"";position:absolute;inset:0;background:var(--champ-lo);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) .3s}
+.on .future__line::after,.future.on .future__line::after{transform:scaleX(1)}
+.future p{max-width:560px;font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,1rem + .9vw,1.7rem);line-height:1.3;color:var(--ink)}
+
+/* procedimentos (índice editorial) */
+.learn{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:start}
+.learn__side{position:sticky;top:40px}
+.learn__ph{position:relative;margin-top:40px;aspect-ratio:4/4.6;border-radius:999px 999px 22px 22px;overflow:hidden;border:1px solid var(--line-c)}
+.learn__ph img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate;filter:saturate(.85)}
+.learn__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,10,.7),transparent 45%)}
+.idx{list-style:none;border-top:1px solid var(--line-d)}
+.idx li{position:relative;isolation:isolate;display:grid;grid-template-columns:76px 1fr 30px;align-items:center;gap:16px;padding:24px 14px 24px 6px;border-bottom:1px solid var(--line-d);transition:color .4s var(--ease),padding .4s var(--ease)}
+.idx li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--champ-grad);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.idx li:hover{color:var(--ink);padding-left:22px}
+.idx li:hover::before{transform:scaleX(1)}
+.idx__n{font-family:var(--serif);font-style:italic;font-size:2.4rem;line-height:1;color:var(--champ);transition:color .4s}
+.idx li:hover .idx__n{color:var(--ink)}
+.idx h3{font-family:var(--sans);font-weight:600;font-size:clamp(1.02rem,.96rem + .35vw,1.25rem);line-height:1.35}
+.idx .ico{width:22px;height:22px;opacity:.5;transition:transform .4s var(--ease),opacity .4s}
+.idx li:hover .ico{opacity:1;transform:translateX(4px)}
+.who{margin-top:44px;padding:26px 30px;border-radius:22px;border:1px solid var(--line-c);background:linear-gradient(120deg,rgba(213,180,141,.12),rgba(213,180,141,.02));display:flex;gap:18px;align-items:center}
+.who .ico{width:30px;height:30px;color:var(--champ)}
+.who p{font-family:var(--serif);font-size:clamp(1.2rem,1rem + .7vw,1.55rem);line-height:1.3}
+
+/* grade (linha do tempo com fio de sutura) */
+.grade__head{text-align:center;max-width:780px;margin:0 auto clamp(50px,6vw,80px)}
+.grade__head .lead{margin-left:auto;margin-right:auto}
+.tl{position:relative;max-width:900px;margin:0 auto}
+.tl__rail{position:absolute;left:31px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(180deg,rgba(213,180,141,.25) 0 10px,transparent 10px 18px)}
+.tl__fill{position:absolute;inset:0;background:repeating-linear-gradient(180deg,var(--champ) 0 10px,transparent 10px 18px);transform-origin:top;transform:scaleY(var(--p,0))}
+.mod{position:relative;padding-left:90px;margin-bottom:14px}
+.mod__dot{position:absolute;left:8px;top:14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--champ);background:var(--ink-2);border:1px solid var(--line-c);transition:background .4s,color .4s,box-shadow .4s}
+.mod[open] .mod__dot,.mod:hover .mod__dot{background:var(--champ);color:var(--ink);box-shadow:0 0 0 8px rgba(213,180,141,.1)}
+.mod summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:22px 26px;border-radius:18px;border:1px solid var(--line-d);background:var(--ink-3);transition:border-color .35s,background .35s}
+.mod summary::-webkit-details-marker{display:none}
+.mod summary:hover,.mod[open] summary{border-color:var(--line-c);background:#221E19}
+.mod__t{flex:1;font-weight:600;font-size:clamp(1rem,.96rem + .25vw,1.12rem);line-height:1.4}
+.mod__t small{display:block;margin-bottom:3px;font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--champ)}
+.mod__pm{position:relative;width:34px;height:34px;flex-shrink:0;border-radius:50%;border:1px solid var(--line-c)}
+.mod__pm::before,.mod__pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:var(--champ);transition:transform .4s var(--ease)}
+.mod__pm::after{transform:rotate(90deg)}
+.mod[open] .mod__pm::after{transform:rotate(0)}
+.mod__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.mod.is-open .mod__a{grid-template-rows:1fr}
+.mod__a > div{overflow:hidden}
+.mod__a p{padding:16px 26px 8px;color:var(--mute-d)}
+
+/* comparação: o corte */
+.cut__head{max-width:820px;margin-bottom:clamp(50px,6vw,80px)}
+.cut{position:relative}
+.cut__lab{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cut__lab span{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute-l)}
+.cut__lab b{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,1.4rem + 2.2vw,3.2rem);line-height:1;color:var(--ink)}
+.cut__bar{position:relative;height:clamp(78px,9vw,110px);border-radius:16px;overflow:visible}
+.cut__keep,.cut__drop{position:absolute;top:0;bottom:0;border-radius:16px}
+.cut__keep{left:0;width:45.584%;background:var(--ink);border-top-right-radius:4px;border-bottom-right-radius:4px;overflow:hidden}
+.cut__keep::after{content:"";position:absolute;inset:0;background:var(--champ-grad);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) 1.4s}
+.cut__drop{left:calc(45.584% + 4px);right:0;background:var(--ink);border-top-left-radius:4px;border-bottom-left-radius:4px;transition:transform 1.2s var(--ease) 1.2s,opacity 1.2s ease 1.2s,background .8s ease 1.2s}
+.cut__blade{position:absolute;top:-18px;bottom:-18px;left:calc(45.584% + 1px);width:2px;background:repeating-linear-gradient(180deg,#8E2A1E 0 8px,transparent 8px 14px);transform:scaleY(0);transform-origin:top;transition:transform .9s var(--ease) .4s}
+.cut__blade::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#8E2A1E;box-shadow:0 0 0 6px rgba(142,42,30,.15)}
+.cut.on .cut__blade{transform:scaleY(1)}
+.cut.on .cut__keep::after{transform:scaleX(1)}
+.cut.on .cut__drop{transform:translate(14px,22px) rotate(2.5deg);opacity:.16;background:repeating-linear-gradient(-45deg,#0C0B0A 0 6px,transparent 6px 14px)}
+.cut__new{margin-top:36px;display:flex;flex-direction:column;gap:4px;width:45.584%;min-width:260px}
+.cut__new span{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--champ-lo)}
+.cut__new b{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,1.8rem + 3vw,4.4rem);line-height:1;color:var(--ink)}
+.cut__stats{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(44px,5vw,70px);border-top:1px solid var(--line-l)}
+.cut__stat{padding:30px 0 0}
+.cut__stat + .cut__stat{padding-left:clamp(20px,4vw,50px);border-left:1px solid var(--line-l)}
+.cut__stat p{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute-l)}
+.cut__stat b{display:block;margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,1.8rem + 3.2vw,4.8rem);line-height:1;color:var(--champ-lo)}
+.cut__note{margin-top:34px;font-size:.84rem;color:var(--mute-l);max-width:640px}
+
+/* oferta: tíquete */
+.offer__head{text-align:center;margin-bottom:clamp(44px,5vw,64px)}
+.ticket{position:relative;display:grid;grid-template-columns:1.15fr .85fr;max-width:1000px;margin:0 auto;color:var(--ink);filter:drop-shadow(0 40px 70px rgba(0,0,0,.6));transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.ticket__a,.ticket__b{position:relative;overflow:hidden;background:var(--ivory)}
+.ticket__a{padding:clamp(30px,4vw,52px);border-radius:28px 0 0 28px;-webkit-mask:radial-gradient(circle 18px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 18px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.ticket__b{padding:clamp(30px,4vw,52px) clamp(26px,3.4vw,44px);border-radius:0 28px 28px 0;background:linear-gradient(170deg,#F6EAD6,#E6D2B2);display:flex;flex-direction:column;justify-content:center;text-align:center;border-left:2px dashed rgba(12,11,10,.22);-webkit-mask:radial-gradient(circle 18px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 18px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.ticket__b::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:sheen 5s ease-in-out infinite;pointer-events:none}
+.ticket h3{font-family:var(--serif);font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);line-height:1.05;margin-bottom:28px;padding-right:80px}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.checks li{display:flex;gap:12px;align-items:center;font-weight:600;font-size:.98rem;line-height:1.35}
+.checks .ico{width:24px;height:24px;padding:5px;border-radius:50%;background:var(--ink);color:var(--champ)}
+.seal{position:absolute;top:22px;right:22px;width:96px;animation:spin 40s linear infinite}
+.price__by{font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute-l)}
+.price__big{display:block;margin:6px 0 8px;font-family:var(--serif);font-size:clamp(3.4rem,2.4rem + 3.6vw,5.4rem);line-height:.95;letter-spacing:-.02em}
+.price__cash{font-size:1.04rem}
+.price__cash strong{font-weight:800}
+.price__pl{margin:18px auto 26px;padding:9px 16px;border-radius:999px;border:1px solid rgba(12,11,10,.2);font-family:var(--serif);font-style:italic;font-size:1.15rem}
+.ticket .btn{width:100%}
+
+/* quem sou eu */
+.about{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(40px,6vw,90px);align-items:center}
+.about__media{position:relative}
+.about__frame{position:absolute;inset:26px -26px -26px 26px;border:1px solid var(--champ-lo);border-radius:26px;pointer-events:none}
+.about__ph{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#F7EEDF,#E6D3B4)}
+.about__ph img{width:100%;mix-blend-mode:multiply}
+.about__name{font-family:var(--serif);font-size:clamp(3rem,1.8rem + 4.6vw,6rem);line-height:.92;letter-spacing:-.02em}
+.about__name em{display:block;font-style:italic;color:var(--champ-lo)}
+.about__body{margin-top:30px;display:grid;gap:16px;color:var(--mute-l);font-size:1.04rem}
+.about__body .big{color:var(--ink);font-weight:700}
+.about__crm{margin-top:8px;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink)}
+
+/* dúvida */
+.help{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.help .btn{margin-top:30px}
+.nums p{font-weight:700;margin-bottom:16px}
+.nums a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 24px;margin-bottom:10px;border-radius:16px;border:1px solid var(--line-d);background:var(--ink-3);text-decoration:none;font-family:var(--serif);font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1;transition:border-color .3s,transform .3s var(--ease)}
+.nums a:hover{border-color:#25D366;transform:translateX(6px)}
+.nums a .ico{width:24px;height:24px;color:#25D366}
+
+/* final */
+.final{position:relative;isolation:isolate;padding:clamp(100px,13vw,180px) 0;overflow:hidden;text-align:center}
+.final__bg{position:absolute;inset:0;z-index:-2}
+.final__bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(.3) brightness(.5);animation:kb 22s ease-in-out infinite alternate}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 80% at 50% 50%,rgba(12,11,10,.72),rgba(12,11,10,.95))}
+.final h2{max-width:980px;margin:0 auto;font-family:var(--serif);font-size:clamp(2rem,1.2rem + 3vw,3.9rem);line-height:1.06}
+.final .btn{margin-top:44px;max-width:640px}
+
+.foot{padding:50px 0 44px;border-top:1px solid var(--line-c);text-align:center;color:var(--mute-d);font-size:.9rem}
+.foot img{width:118px;margin:0 auto 18px}
+.foot a{display:inline-flex;align-items:center;gap:8px;margin-top:6px;color:var(--champ);text-decoration:none}
+.foot a .ico{width:18px;height:18px}
+
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;transform:translateY(160%);transition:transform .5s var(--ease);display:none}
+.sticky.show{transform:none}
+.sticky .btn{width:100%;min-height:58px;padding-left:22px;box-shadow:0 18px 40px -10px rgba(0,0,0,.8)}
+.sticky .btn__go{width:40px;height:40px}
+
+/* entradas (só com JS) */
+.js [data-r]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
+.js [data-r="mask"]{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
+.js [data-r="img"]{opacity:1;transform:none;clip-path:inset(12% 12% 12% 12% round 30px);transition:clip-path 1.4s var(--ease)}
+.js [data-r].on{opacity:1;transform:none;clip-path:inset(-20% -20% -20% -20%)}
+.paused,.paused *{animation-play-state:paused!important}
+
+@media (max-width:980px){
+  .hero__grid,.learn,.help,.about{grid-template-columns:1fr}
+  .hero__media{order:-1;justify-self:center;width:min(78%,360px);margin-bottom:10px}
+  .learn__side{position:static}
+  .learn__ph{display:none}
+  .spec__head{grid-template-columns:1fr;gap:0}
+  .spec__head .lead{margin-top:22px}
+  .spec{grid-template-columns:1fr 1fr}
+  .ticket{grid-template-columns:1fr}
+  .ticket__a{border-radius:28px 28px 0 0;-webkit-mask:radial-gradient(circle 18px at 0 100%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 18px at 100% 100%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 18px at 0 100%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 18px at 100% 100%,transparent 98%,#000) right/51% 100% no-repeat}
+  .ticket__b{border-radius:0 0 28px 28px;border-left:0;border-top:2px dashed rgba(12,11,10,.22);-webkit-mask:radial-gradient(circle 18px at 0 0,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 18px at 100% 0,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 18px at 0 0,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 18px at 100% 0,transparent 98%,#000) right/51% 100% no-repeat}
+  .about__media{max-width:440px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .strip .wrap{justify-content:center;text-align:center;letter-spacing:.14em}
+  .hero{padding-top:28px}
+  .hero__content{text-align:left}
+  .hero__logo{width:96px;margin-bottom:22px}
+  .mini{left:-12%;width:40%}
+  .hero__media{width:min(70%,300px)}
+  .arch{aspect-ratio:4/4.6}
+  .ring{inset:-14px -14px auto}
+  .btn{width:100%;padding-left:22px;min-height:60px}
+  .band{padding:14px 0}
+  .spec{grid-template-columns:1fr}
+  .spec__it{min-height:0;gap:22px;flex-direction:row;align-items:center;justify-content:flex-start;padding:20px}
+  .spec__top{gap:14px}
+  .spec__n{display:none}
+  .spec__it p{font-size:1.7rem}
+  .future{flex-direction:column;align-items:flex-start;gap:16px}
+  .future__line{width:100%;flex:none}
+  .idx li{grid-template-columns:52px 1fr 22px;gap:12px;padding:20px 4px}
+  .idx__n{font-size:1.9rem}
+  .who{flex-direction:column;align-items:flex-start;padding:22px}
+  .tl__rail{left:21px}
+  .mod{padding-left:58px}
+  .mod__dot{left:0;width:42px;height:42px;font-size:1.1rem;top:12px}
+  .mod summary{padding:18px;gap:12px}
+  .mod__a p{padding:14px 18px 6px}
+  .cut__new{width:auto;min-width:0}
+  .cut__stats{grid-template-columns:1fr}
+  .cut__stat + .cut__stat{padding-left:0;border-left:0;border-top:1px solid var(--line-l);margin-top:30px}
+  .ticket h3{padding-right:76px}
+  .seal{width:72px;top:18px;right:16px}
+  .checks{grid-template-columns:1fr}
+  .about__frame{inset:16px -10px -16px 16px}
+  .sticky{display:block}
+  .foot{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r]{opacity:1;transform:none;clip-path:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4M10.5 8.3v4.4l4-2.2z"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8 8 0 0 1-11.8 7L4 20l1.1-4.2A8 8 0 1 1 20.5 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></g></symbol>
+  <symbol id="i-cert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M9 13.8 7.5 21l4.5-2.5 4.5 2.5-1.5-7.2"/><path d="m9.8 9 1.6 1.6 2.8-3"/></g></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></g></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.43-9.43a9.37 9.37 0 0 1 9.42 9.44c0 5.2-4.23 9.43-9.43 9.43zM20.08 3.9A11.3 11.3 0 0 0 12.05.58C5.8.58.7 5.68.7 11.94c0 2 .52 3.95 1.52 5.67L.6 23.5l6.03-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.25 0 11.35-5.1 11.35-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></symbol>
+</svg>
+
+<div class="strip"><div class="wrap"><span><b>Dra. Lulma Bhering</b> <span class="champ">| Pequenas Cirurgias</span></span><span>CRM-MG 71176 · RQE 50890</span></div></div>
+
+<header class="hero" id="topo">
+  <div class="wrap hero__grid">
+    <div class="hero__content">
+      <img class="hero__logo" src="/pv-pptformacaopczv2/logo.webp" alt="Dra. Lulma Bhering" width="373" height="166" data-r style="--d:0"/>
+      <h1 data-r style="--d:1" id="h1">Médico, se o investimento foi o que impediu você de ingressar na Black November das Pequenas Cirurgias que fiz em novembro, <span class="hl__wrap"><span class="hl">veja esta nova oportunidade.</span><svg class="stitch" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12 C 80 6, 160 16, 240 10 S 360 8, 398 11"/><line x1="40" y1="2" x2="52" y2="20"/><line x1="100" y1="2" x2="112" y2="20"/><line x1="160" y1="2" x2="172" y2="20"/><line x1="220" y1="2" x2="232" y2="20"/><line x1="280" y1="1" x2="292" y2="19"/><line x1="340" y1="1" x2="352" y2="19"/></svg></span></h1>
+      <p class="hero__sub" data-r style="--d:2">Liberei a minha <strong>Formação Intermediária em Pequenas Cirurgias</strong>, 100% focada na técnica cirúrgica, por menos da metade do valor da Black November.</p>
+      <a class="btn" href="#oferta" data-r style="--d:3">CLIQUE AQUI E FAÇA A SUA INSCRIÇÃO<span class="btn__go"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <div class="hero__media" data-r="img">
+      <span class="ring" aria-hidden="true"></span>
+      <div class="arch"><img src="/pv-pptformacaopczv2/dra-recorte.webp" alt="Dra. Lulma Bhering" width="1000" height="1204" fetchpriority="high"/></div>
+      <div class="mini" aria-hidden="true"><img src="/pv-pptformacaopczv2/galeria-3.webp" alt="" width="720" height="1280"/></div>
+    </div>
+  </div>
+</header>
+
+<div class="band-clip" aria-hidden="true"><div class="band"><div class="band__track">
+  <span>Mais de 60 videoaulas<svg><use href="#i-x"/></svg>1 ano de acesso<svg><use href="#i-x"/></svg>1 ano de suporte diário<svg><use href="#i-x"/></svg>Certificado de conclusão<svg><use href="#i-x"/></svg>Atualizações sem custo<svg><use href="#i-x"/></svg>7 dias de garantia<svg><use href="#i-x"/></svg></span>
+  <span>Mais de 60 videoaulas<svg><use href="#i-x"/></svg>1 ano de acesso<svg><use href="#i-x"/></svg>1 ano de suporte diário<svg><use href="#i-x"/></svg>Certificado de conclusão<svg><use href="#i-x"/></svg>Atualizações sem custo<svg><use href="#i-x"/></svg>7 dias de garantia<svg><use href="#i-x"/></svg></span>
+</div></div></div>
+
+<main>
+<section class="sec sec--ivory">
+  <div class="wrap">
+    <div class="spec__head">
+      <h2 class="h2" data-r="mask">Você não precisa começar pela <em>formação mais completa.</em></h2>
+      <p class="lead" data-r style="--d:1">Minha proposta é oferecer um caminho mais acessível para você desenvolver suas habilidades nas Pequenas Cirurgias, com aulas on-line e meu suporte diário para dúvidas durante um ano.</p>
+    </div>
+    <div class="spec">
+      <div class="spec__it" data-r style="--d:0"><div class="spec__top"><span class="spec__ico"><svg class="ico"><use href="#i-screen"/></svg></span><span class="spec__n">i.</span></div><p>Mais de 60 videoaulas</p></div>
+      <div class="spec__it" data-r style="--d:1"><div class="spec__top"><span class="spec__ico"><svg class="ico"><use href="#i-cal"/></svg></span><span class="spec__n">ii.</span></div><p>1 ano de acesso</p></div>
+      <div class="spec__it" data-r style="--d:2"><div class="spec__top"><span class="spec__ico"><svg class="ico"><use href="#i-chat"/></svg></span><span class="spec__n">iii.</span></div><p>1 ano de suporte diário</p></div>
+      <div class="spec__it" data-r style="--d:0"><div class="spec__top"><span class="spec__ico"><svg class="ico"><use href="#i-cert"/></svg></span><span class="spec__n">iv.</span></div><p>Certificado de conclusão</p></div>
+      <div class="spec__it" data-r style="--d:1"><div class="spec__top"><span class="spec__ico"><svg class="ico"><use href="#i-refresh"/></svg></span><span class="spec__n">v.</span></div><p>Atualizações sem custo</p></div>
+      <div class="spec__it" data-r style="--d:2"><div class="spec__top"><span class="spec__ico"><svg class="ico"><use href="#i-shield"/></svg></span><span class="spec__n">vi.</span></div><p>7 dias de garantia</p></div>
+    </div>
+    <div class="future" data-r><p>E, no futuro, você poderá aproveitar uma condição especial para migrar para a Formação Completa.</p><span class="future__line"></span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap learn">
+    <div class="learn__side">
+      <p class="eyebrow" data-r>Formação Intermediária</p>
+      <h2 class="h2" data-r="mask">O que você vai <em>aprender?</em></h2>
+      <p class="lead" data-r style="--d:1">Da preparação do procedimento ao pós-operatório, com treinamento de suturas e demonstrações de pequenas cirurgias em pacientes reais.</p>
+      <div class="learn__ph" data-r="img"><img src="/pv-pptformacaopczv2/galeria-5.webp" alt="Dra. Lulma em procedimento" width="720" height="960" loading="lazy"/></div>
+    </div>
+    <div>
+      <ol class="idx">
+        <li data-r style="--d:0"><span class="idx__n">01</span><h3>Exérese de cisto epidérmico</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
+        <li data-r style="--d:1"><span class="idx__n">02</span><h3>Exérese de lipoma</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
+        <li data-r style="--d:2"><span class="idx__n">03</span><h3>Lobuloplastia de orelha</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
+        <li data-r style="--d:0"><span class="idx__n">04</span><h3>Exérese e biópsia de nevo</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
+        <li data-r style="--d:1"><span class="idx__n">05</span><h3>Shaving de acrocórdons</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
+        <li data-r style="--d:2"><span class="idx__n">06</span><h3>Eletrocauterização de nevo rubi</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
+        <li data-r style="--d:0"><span class="idx__n">07</span><h3>Exérese de ceratose seborreica</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
+        <li data-r style="--d:1"><span class="idx__n">08</span><h3>Infiltração em queloide</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
+        <li data-r style="--d:2"><span class="idx__n">09</span><h3>Cantoplastia / unha encravada do quinto quirodáctilo</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
+      </ol>
+      <div class="who" data-r><svg class="ico"><use href="#i-user"/></svg><p>Para médicos que estão começando do zero ou já realizam pequenas cirurgias e desejam refinar suas técnicas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--ink2">
+  <div class="wrap">
+    <div class="grade__head">
+      <p class="eyebrow" data-r>Conteúdo programático</p>
+      <h2 class="h2" data-r="mask">Conheça a grade da <em>formação intermediária</em></h2>
+      <p class="lead" data-r style="--d:1">Clique em cada módulo para expandir.</p>
+    </div>
+    <div class="tl" id="tl">
+      <div class="tl__rail" aria-hidden="true"><div class="tl__fill"></div></div>
+      <details class="mod" data-r><summary><span class="mod__dot">01</span><span class="mod__t"><small>Módulo 01</small>Boas-vindas — comece aqui</span><span class="mod__pm"></span></summary><div class="mod__a"><div><p>Orientações iniciais; como será o suporte; informações importantes.</p></div></div></details>
+      <details class="mod" data-r><summary><span class="mod__dot">02</span><span class="mod__t"><small>Módulo 02</small>Materiais — por onde começar</span><span class="mod__pm"></span></summary><div class="mod__a"><div><p>Instrumentos cirúrgicos básicos; autoclave e testes; foco; headlight; demonstrativo de materiais; eletrocautério.</p></div></div></details>
+      <details class="mod" data-r><summary><span class="mod__dot">03</span><span class="mod__t"><small>Módulo 03</small>Burocracias que a faculdade e residência não ensinam</span><span class="mod__pm"></span></summary><div class="mod__a"><div><p>POPs; termo de consentimento; prontuário eletrônico.</p></div></div></details>
+      <details class="mod" data-r><summary><span class="mod__dot">04</span><span class="mod__t"><small>Módulo 04</small>Introdução à precificação</span><span class="mod__pm"></span></summary><div class="mod__a"><div><p>Precificação padrão ouro e precificação na prática.</p></div></div></details>
+      <details class="mod" data-r><summary><span class="mod__dot">05</span><span class="mod__t"><small>Módulo 05</small>O pré-operatório</span><span class="mod__pm"></span></summary><div class="mod__a"><div><p>Cuidados pré-operatórios; idosos, crianças e gestantes.</p></div></div></details>
+      <details class="mod" data-r><summary><span class="mod__dot">06</span><span class="mod__t"><small>Módulo 06</small>O intra-operatório</span><span class="mod__pm"></span></summary><div class="mod__a"><div><p>Assepsia, degermação e antissepsia; infiltrações; bloqueios anestésicos; diérese, hemostasia e síntese; identificação de peças na biópsia; descrição cirúrgica; escolha do fio.</p></div></div></details>
+      <details class="mod" data-r><summary><span class="mod__dot">07</span><span class="mod__t"><small>Módulo 07</small>“T” de treinar!</span><span class="mod__pm"></span></summary><div class="mod__a"><div><p>Ponto simples, intradérmico, em X, chuleio, Donatti, sutura contínua ancorada e retirada de sutura contínua.</p></div></div></details>
+      <details class="mod" data-r><summary><span class="mod__dot">08</span><span class="mod__t"><small>Módulo 08</small>Cirurgias reais — passo a passo</span><span class="mod__pm"></span></summary><div class="mod__a"><div><p>Exérese de cisto epidérmico; lobuloplastia; exérese de DPN; exérese e biópsia de nevo; shaving de acrocórdons e fibromas moles; eletrocauterização de nevo rubi; exérese de ceratose seborreica; infiltração de corticoide em queloide; exérese de lipoma no antebraço; cantoplastia/unha encravada do quinto quirodáctilo.</p></div></div></details>
+      <details class="mod" data-r><summary><span class="mod__dot">09</span><span class="mod__t"><small>Módulo 09</small>O pós-operatório</span><span class="mod__pm"></span></summary><div class="mod__a"><div><p>Cuidados e complicações; seromas e hematomas; cicatrização; alta ambulatorial; retirada de pontos em pacientes reais.</p></div></div></details>
+      <details class="mod" data-r><summary><span class="mod__dot">11</span><span class="mod__t"><small>Módulo 11</small>Conclusão e certificado</span><span class="mod__pm"></span></summary><div class="mod__a"><div><p>Conclusão da formação e certificado.</p></div></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--ivory">
+  <div class="wrap">
+    <div class="cut__head">
+      <p class="eyebrow" data-r>Compare o investimento</p>
+      <h2 class="h2" data-r="mask">Menos da metade do investimento da <em>Black November.</em></h2>
+      <p class="lead" data-r style="--d:1">Uma formação mais enxuta, com foco na técnica cirúrgica.</p>
+    </div>
+    <div class="cut" data-r>
+      <div class="cut__lab"><span>Combo da Black November</span><b>R$ 5.697,00</b></div>
+      <div class="cut__bar" aria-hidden="true"><span class="cut__keep"></span><span class="cut__drop"></span><span class="cut__blade"></span></div>
+      <div class="cut__new"><span>Formação Intermediária</span><b data-count="2597" data-fmt="brl">R$ 2.597,00</b></div>
+      <div class="cut__stats">
+        <div class="cut__stat"><p>Diferença de investimento</p><b data-count="3100" data-fmt="brl">R$ 3.100,00</b></div>
+        <div class="cut__stat"><p>Investimento menor</p><b data-count="54.4" data-fmt="pct">54,4%</b></div>
+      </div>
+      <p class="cut__note">Comparação entre produtos distintos, pelos valores à vista. A Formação Intermediária não inclui o combo nem acesso vitalício.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="oferta">
+  <div class="wrap">
+    <div class="offer__head">
+      <p class="eyebrow" data-r>Sua nova oportunidade</p>
+      <h2 class="h2" data-r="mask">Comece <em>agora.</em></h2>
+    </div>
+    <div class="ticket" id="ticket" data-r>
+      <div class="ticket__a">
+        <img class="seal" src="/pv-pptformacaopczv2/selo-7-dias.webp" alt="7 dias de garantia" width="600" height="600" loading="lazy"/>
+        <h3>Formação On-line Intermediária em Pequenas Cirurgias</h3>
+        <ul class="checks">
+          <li><svg class="ico"><use href="#i-check"/></svg>100% on-line</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Mais de 60 videoaulas</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>1 ano de acesso</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>1 ano de suporte diário</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Certificado de conclusão</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Atualizações sem custo</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>7 dias de garantia</li>
+        </ul>
+      </div>
+      <div class="ticket__b">
+        <p class="price__by">12 parcelas de</p>
+        <span class="price__big">R$ 268,59</span>
+        <p class="price__cash">ou <strong>R$ 2.597,00 à vista</strong></p>
+        <p class="price__pl">Menos que o valor de 3 plantões.*</p>
+        <a class="btn btn--dark" href="#" data-link-pendente>CLIQUE AQUI E FAÇA A SUA INSCRIÇÃO<span class="btn__go"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--ivory">
+  <div class="wrap about">
+    <div class="about__media" data-r="img">
+      <span class="about__frame" aria-hidden="true"></span>
+      <div class="about__ph"><img src="/pv-pptformacaopczv2/dra-lulma.webp" alt="Dra. Lulma Bhering" width="900" height="956" loading="lazy"/></div>
+    </div>
+    <div>
+      <p class="eyebrow" data-r>Quem sou eu</p>
+      <h2 class="about__name" data-r="mask">Dra. Lulma <em>Bhering</em></h2>
+      <div class="about__body" data-r style="--d:1">
+        <p>Sou médica formada pela Universidade Federal de Juiz de Fora (UFJF) em 2016, com residência em Cirurgia Geral pelo Hospital Regional João Penido (Fhemig).</p>
+        <p>Com <span class="big">mais de <span data-count="3000" data-fmt="int">3.000</span> Pequenas Cirurgias realizadas</span>, transformei minha carreira e me dedico a capacitar médicos a dominarem essa área.</p>
+        <p>Sou criadora do Treinamento Completo de Pequenas Cirurgias e preceptora em Urgência e Emergência.</p>
+        <p class="about__crm">CRM-MG 71176 | RQE 50890</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--ink2">
+  <div class="wrap help">
+    <div>
+      <h2 class="h2" data-r="mask">Ainda está com <em>dúvida?</em></h2>
+      <p class="lead" data-r style="--d:1">Aperte o botão abaixo e chame a minha equipe.</p>
+      <a class="btn btn--wa" data-r style="--d:2" href="https://wa.me/5532999421822?text=Ol%C3%A1%2C%20estou%20com%20d%C3%BAvida%20sobre%20a%20Forma%C3%A7%C3%A3o%20Intermedi%C3%A1ria%20em%20Pequenas%20Cirurgias%20da%20Dra.%20Lulma." rel="noopener" target="_blank">Chamar equipe<span class="btn__go"><svg class="ico"><use href="#i-wa"/></svg></span></a>
+    </div>
+    <div class="nums" data-r style="--d:2">
+      <p>Confie apenas em nossos números oficiais:</p>
+      <a href="https://wa.me/5532999421822?text=Ol%C3%A1%2C%20estou%20com%20d%C3%BAvida%20sobre%20a%20Forma%C3%A7%C3%A3o%20Intermedi%C3%A1ria%20em%20Pequenas%20Cirurgias%20da%20Dra.%20Lulma." rel="noopener" target="_blank">32 9 9942-1822<svg class="ico"><use href="#i-wa"/></svg></a>
+      <a href="https://wa.me/5532998430482?text=Ol%C3%A1%2C%20estou%20com%20d%C3%BAvida%20sobre%20a%20Forma%C3%A7%C3%A3o%20Intermedi%C3%A1ria%20em%20Pequenas%20Cirurgias%20da%20Dra.%20Lulma." rel="noopener" target="_blank">32 9 9843-0482<svg class="ico"><use href="#i-wa"/></svg></a>
+      <a href="https://wa.me/5532998426276?text=Ol%C3%A1%2C%20estou%20com%20d%C3%BAvida%20sobre%20a%20Forma%C3%A7%C3%A3o%20Intermedi%C3%A1ria%20em%20Pequenas%20Cirurgias%20da%20Dra.%20Lulma." rel="noopener" target="_blank">32 9 9842-6276<svg class="ico"><use href="#i-wa"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="final__bg" aria-hidden="true"><img src="/pv-pptformacaopczv2/galeria-4.webp" alt="" width="720" height="1280" loading="lazy"/></div>
+  <div class="wrap">
+    <h2 data-r="mask">Colega, esta é uma nova oportunidade que eu fiz para você que <em class="champ">não teve condições de investir na Black November em novembro.</em></h2>
+    <a class="btn" href="#oferta" data-r style="--d:1">Clique aqui e entre antes que essa nova oportunidade saia do ar<span class="btn__go"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="/pv-pptformacaopczv2/logo.webp" alt="Dra. Lulma Bhering" width="373" height="166" loading="lazy"/>
+    <p>Dra. Lulma Bhering · CRM-MG 71176 · RQE 50890</p>
+    <a href="https://www.instagram.com/dralulmabheringcirurgia/" rel="noopener" target="_blank"><svg class="ico"><use href="#i-ig"/></svg>@dralulmabheringcirurgia</a>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#oferta">QUERO COMEÇAR NAS PEQUENAS CIRURGIAS<span class="btn__go"><svg class="ico"><use href="#i-arrow"/></svg></span></a></div>
+
+<script>
+/* entradas: acende ao entrar, apaga ao sair inteiro (repete quando volta) */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-r]'));
+  function liga(e){if(e.classList.contains('on'))return;e.classList.add('on');contar(e)}
+  if(!('IntersectionObserver' in window)){els.forEach(liga);return}
+  var a=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)liga(e.target)})},{rootMargin:'0px 0px -8% 0px'});
+  var b=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)e.target.classList.remove('on')})});
+  els.forEach(function(e){a.observe(e);b.observe(e)});
+  addEventListener('scroll',function(){if(innerHeight+scrollY<document.documentElement.scrollHeight-4)return;els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)liga(e)})},{passive:true});
+  function contar(el){
+    [].forEach.call(el.querySelectorAll('[data-count]'),function(n){
+      var alvo=+n.getAttribute('data-count'),f=n.getAttribute('data-fmt'),t0=null,dur=1600,vez=(n.__v||0)+1;n.__v=vez;
+      function fmt(v){return f==='pct'?v.toFixed(1).replace('.',',')+'%':f==='int'?Math.round(v).toLocaleString('pt-BR'):'R$ '+Math.round(v).toLocaleString('pt-BR')+',00'}
+      function p(t){if(n.__v!==vez)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur);n.textContent=fmt(k<1?alvo*(1-Math.pow(1-k,3)):alvo);if(k<1)requestAnimationFrame(p)}
+      requestAnimationFrame(p);
+    });
+  }
+})();
+/* grade: abre/fecha com altura animada */
+document.querySelectorAll('.mod').forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();if(d.open){d.classList.remove('is-open');setTimeout(function(){d.open=false},420)}else{d.open=true;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('is-open')})})}})});
+/* fio da linha do tempo acompanha a rolagem */
+(function(){var tl=document.getElementById('tl'),f=tl&&tl.querySelector('.tl__fill');if(!f)return;var pend=false;function up(){pend=false;var r=tl.getBoundingClientRect(),v=(innerHeight*.6-r.top)/r.height;f.style.setProperty('--p',Math.max(0,Math.min(1,v)).toFixed(3))}addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(up)}},{passive:true});up()})();
+/* tíquete inclina com o mouse (só desktop) */
+(function(){var t=document.getElementById('ticket');if(!t||!matchMedia('(hover:hover) and (min-width:981px)').matches)return;t.addEventListener('mousemove',function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform='perspective(1200px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg)'});t.addEventListener('mouseleave',function(){t.style.transform=''})})();
+/* animações param fora da tela */
+(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting)})},{rootMargin:'120px'});document.querySelectorAll('.hero,.band,.sec,.final').forEach(function(s){io.observe(s)})})();
+/* CTA fixo no celular: depois do topo, some na oferta */
+(function(){var s=document.getElementById('sticky'),h=document.getElementById('topo'),o=document.getElementById('oferta');if(!('IntersectionObserver' in window))return;var a=false,b=false;function u(){s.classList.toggle('show',a&&!b)}new IntersectionObserver(function(e){a=!e[0].isIntersecting;u()}).observe(h);new IntersectionObserver(function(e){b=e[0].isIntersecting;u()}).observe(o)})();
+/* UTMs da visita seguem nos links de saída */
+(function(){var p=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','fbclid','src','sck'],u=[];k.forEach(function(x){var v=p.get(x);if(v)u.push([x,v])});if(!u.length)return;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):|wa\.me/i.test(h))return;try{var r=new URL(h,location.href);u.forEach(function(x){if(!r.searchParams.has(x[0]))r.searchParams.set(x[0],x[1])});a.setAttribute('href',r.toString())}catch(_){}})})();
+</script>
+</body>
+</html>
