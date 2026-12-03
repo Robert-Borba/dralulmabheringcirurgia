@@ -78,15 +78,17 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .strip b{color:var(--ivory);font-weight:700}
 .strip .champ{font-weight:600}
 
-/* HERO */
-.hero{position:relative;isolation:isolate;padding:clamp(40px,6vw,80px) 0 clamp(70px,8vw,110px);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 70% at 78% 40%,rgba(213,180,141,.16),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(213,180,141,.07),transparent 70%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:repeating-linear-gradient(90deg,rgba(244,237,226,.035) 0 1px,transparent 1px calc(100% / 12));pointer-events:none}
-.hero__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(30px,5vw,80px);align-items:center}
+/* HERO: foto dela ocupando todo o lado direito */
+.hero{position:relative;isolation:isolate;min-height:calc(100vh - 50px);min-height:calc(100svh - 50px);display:flex;align-items:center;padding:clamp(40px,5vw,70px) 0 clamp(80px,8vw,120px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(55% 75% at 76% 45%,rgba(213,180,141,.22),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(213,180,141,.07),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--ink) 0%,rgba(12,11,10,.92) 34%,rgba(12,11,10,.25) 58%,transparent 72%),linear-gradient(0deg,var(--ink) 0%,transparent 22%);pointer-events:none}
+.hero__lines{position:absolute;inset:0;z-index:-3;background-image:repeating-linear-gradient(90deg,rgba(244,237,226,.035) 0 1px,transparent 1px calc(100% / 12));pointer-events:none}
+.hero__grid{position:relative;z-index:1;width:100%}
+.hero__content{max-width:600px}
 .hero__logo{width:112px;margin-bottom:34px}
 .hero h1{font-family:var(--serif);font-size:clamp(2.05rem,1.1rem + 2.7vw,3.75rem);line-height:1.04;letter-spacing:-.012em}
 .hl{position:relative;display:inline;font-style:italic;color:var(--champ)}
-.hl__wrap{position:relative;display:inline-block}
+.hl__wrap{position:relative;display:inline-block;white-space:nowrap}
 .stitch{position:absolute;left:-2%;right:-2%;bottom:-.18em;width:104%;height:.42em;overflow:visible;pointer-events:none}
 .stitch path{fill:none;stroke:var(--champ);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease) .5s}
 .stitch line{stroke:var(--ivory);stroke-width:1.6;stroke-linecap:round;opacity:0;transition:opacity .3s ease}
@@ -95,15 +97,14 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .hero__sub{margin-top:30px;max-width:560px;color:#CFC6B9;font-size:clamp(1.02rem,.96rem + .3vw,1.18rem)}
 .hero__sub strong{color:var(--ivory);font-weight:700;background:linear-gradient(transparent 62%,rgba(213,180,141,.35) 62%)}
 .hero .btn{margin-top:38px}
-.hero__media{position:relative;justify-self:end;width:min(100%,460px)}
-.arch{position:relative;aspect-ratio:4/5.3;border-radius:999px 999px 26px 26px;overflow:hidden;background:radial-gradient(70% 55% at 50% 30%,#F6E6CC 0%,#D9BC93 55%,#A9845A 100%)}
-.arch img{position:absolute;left:50%;bottom:0;width:108%;max-width:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
-.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,10,.55),transparent 30%);pointer-events:none}
-.ring{position:absolute;inset:-22px -22px auto;aspect-ratio:1;border-radius:50%;border:1px solid var(--line-c);animation:spin 30s linear infinite;pointer-events:none}
+.hero__dra{position:absolute;z-index:-2;bottom:0;right:max(-90px,calc(50% - 880px));height:min(97%,920px);aspect-ratio:1000/1204;pointer-events:none}
+.hero__dra img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 99%),linear-gradient(90deg,transparent 0%,#000 16%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 74%,transparent 99%),linear-gradient(90deg,transparent 0%,#000 16%);mask-composite:intersect}
+.hero__glow{position:absolute;left:10%;right:10%;top:4%;bottom:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(238,214,180,.38),rgba(213,180,141,.12) 55%,transparent 75%);filter:blur(10px);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.ring{position:absolute;left:4%;top:-1%;width:92%;aspect-ratio:1;border-radius:50%;border:1px solid var(--line-c);animation:spin 30s linear infinite;pointer-events:none}
 .ring::after{content:"";position:absolute;top:50%;right:-5px;width:9px;height:9px;border-radius:50%;background:var(--champ-hi);box-shadow:0 0 16px 4px rgba(238,214,180,.7)}
-.mini{position:absolute;left:-17%;bottom:7%;width:44%;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;border:4px solid var(--ink);outline:1px solid var(--champ);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);animation:bob 7s ease-in-out infinite}
-.mini img{width:100%;height:100%;object-fit:cover;animation:kb 16s ease-in-out infinite alternate}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.ring--2{left:16%;top:9%;width:68%;border-style:dashed;border-color:rgba(213,180,141,.18);animation-duration:46s;animation-direction:reverse}
+.ring--2::after{display:none}
 
 /* faixa de sutura (benefícios correndo) */
 .band-clip{position:relative;z-index:2;overflow:hidden;margin-top:-30px;padding:30px 0 40px;margin-bottom:-40px}
@@ -133,23 +134,24 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .on .future__line::after,.future.on .future__line::after{transform:scaleX(1)}
 .future p{max-width:560px;font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,1rem + .9vw,1.7rem);line-height:1.3;color:var(--ink)}
 
-/* procedimentos (índice editorial) */
-.learn{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:start}
-.learn__side{position:sticky;top:40px}
-.learn__ph{position:relative;margin-top:40px;aspect-ratio:4/4.6;border-radius:999px 999px 22px 22px;overflow:hidden;border:1px solid var(--line-c)}
-.learn__ph img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate;filter:saturate(.85)}
-.learn__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,11,10,.7),transparent 45%)}
-.idx{list-style:none;border-top:1px solid var(--line-d)}
-.idx li{position:relative;isolation:isolate;display:grid;grid-template-columns:76px 1fr 30px;align-items:center;gap:16px;padding:24px 14px 24px 6px;border-bottom:1px solid var(--line-d);transition:color .4s var(--ease),padding .4s var(--ease)}
-.idx li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--champ-grad);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.idx li:hover{color:var(--ink);padding-left:22px}
-.idx li:hover::before{transform:scaleX(1)}
-.idx__n{font-family:var(--serif);font-style:italic;font-size:2.4rem;line-height:1;color:var(--champ);transition:color .4s}
-.idx li:hover .idx__n{color:var(--ink)}
-.idx h3{font-family:var(--sans);font-weight:600;font-size:clamp(1.02rem,.96rem + .35vw,1.25rem);line-height:1.35}
-.idx .ico{width:22px;height:22px;opacity:.5;transition:transform .4s var(--ease),opacity .4s}
-.idx li:hover .ico{opacity:1;transform:translateX(4px)}
-.who{margin-top:44px;padding:26px 30px;border-radius:22px;border:1px solid var(--line-c);background:linear-gradient(120deg,rgba(213,180,141,.12),rgba(213,180,141,.02));display:flex;gap:18px;align-items:center}
+/* procedimentos: 9 blocos com foto, 3 por linha */
+.learn__head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(44px,5vw,64px)}
+.learn__head .lead{margin-top:0}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.8vw,24px)}
+.card{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line-d);background:var(--ink-3);transition:border-color .45s var(--ease),transform .45s var(--ease)}
+.card:hover{border-color:var(--line-c);transform:translateY(-6px)}
+.card__ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card__ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.02);transform:scale(1.02);transition:transform 1.1s var(--ease),filter .6s}
+.card:hover .card__ph img{transform:scale(1.1);filter:saturate(1)}
+.card__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink-3) 0%,rgba(28,25,21,.25) 45%,transparent 70%)}
+.card__n{position:absolute;left:22px;bottom:-6px;z-index:1;font-family:var(--serif);font-style:italic;font-size:3.4rem;line-height:1;color:var(--champ)}
+.card__b{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;min-height:96px;padding:18px 22px 24px}
+.card h3{font-family:var(--sans);font-weight:600;font-size:clamp(1rem,.95rem + .25vw,1.15rem);line-height:1.35}
+.card .ico{width:20px;height:20px;flex-shrink:0;color:var(--champ);opacity:.6;transition:transform .45s var(--ease),opacity .45s}
+.card:hover .ico{opacity:1;transform:rotate(-45deg)}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--champ-grad);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.card:hover::after{transform:scaleX(1)}
+.who{max-width:760px;margin:clamp(40px,5vw,60px) auto 0;padding:26px 30px;border-radius:22px;border:1px solid var(--line-c);background:linear-gradient(120deg,rgba(213,180,141,.12),rgba(213,180,141,.02));display:flex;gap:18px;align-items:center}
 .who .ico{width:30px;height:30px;color:var(--champ)}
 .who p{font-family:var(--serif);font-size:clamp(1.2rem,1rem + .7vw,1.55rem);line-height:1.3}
 
@@ -176,50 +178,44 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .mod__a > div{overflow:hidden}
 .mod__a p{padding:16px 26px 8px;color:var(--mute-d)}
 
-/* comparação: o corte */
-.cut__head{max-width:820px;margin-bottom:clamp(50px,6vw,80px)}
-.cut{position:relative}
-.cut__lab{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.cut__lab span{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute-l)}
-.cut__lab b{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,1.4rem + 2.2vw,3.2rem);line-height:1;color:var(--ink)}
-.cut__bar{position:relative;height:clamp(78px,9vw,110px);border-radius:16px;overflow:visible}
-.cut__keep,.cut__drop{position:absolute;top:0;bottom:0;border-radius:16px}
-.cut__keep{left:0;width:45.584%;background:var(--ink);border-top-right-radius:4px;border-bottom-right-radius:4px;overflow:hidden}
-.cut__keep::after{content:"";position:absolute;inset:0;background:var(--champ-grad);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) 1.4s}
-.cut__drop{left:calc(45.584% + 4px);right:0;background:var(--ink);border-top-left-radius:4px;border-bottom-left-radius:4px;transition:transform 1.2s var(--ease) 1.2s,opacity 1.2s ease 1.2s,background .8s ease 1.2s}
-.cut__blade{position:absolute;top:-18px;bottom:-18px;left:calc(45.584% + 1px);width:2px;background:repeating-linear-gradient(180deg,#8E2A1E 0 8px,transparent 8px 14px);transform:scaleY(0);transform-origin:top;transition:transform .9s var(--ease) .4s}
-.cut__blade::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#8E2A1E;box-shadow:0 0 0 6px rgba(142,42,30,.15)}
-.cut.on .cut__blade{transform:scaleY(1)}
-.cut.on .cut__keep::after{transform:scaleX(1)}
-.cut.on .cut__drop{transform:translate(14px,22px) rotate(2.5deg);opacity:.16;background:repeating-linear-gradient(-45deg,#0C0B0A 0 6px,transparent 6px 14px)}
-.cut__new{margin-top:36px;display:flex;flex-direction:column;gap:4px;width:45.584%;min-width:260px}
-.cut__new span{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--champ-lo)}
-.cut__new b{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,1.8rem + 3vw,4.4rem);line-height:1;color:var(--ink)}
-.cut__stats{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(44px,5vw,70px);border-top:1px solid var(--line-l)}
-.cut__stat{padding:30px 0 0}
-.cut__stat + .cut__stat{padding-left:clamp(20px,4vw,50px);border-left:1px solid var(--line-l)}
-.cut__stat p{font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute-l)}
-.cut__stat b{display:block;margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,1.8rem + 3.2vw,4.8rem);line-height:1;color:var(--champ-lo)}
-.cut__note{margin-top:34px;font-size:.84rem;color:var(--mute-l);max-width:640px}
+/* comparação: quadro limpo */
+.cmp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.cmp__note{margin-top:30px;padding-top:22px;border-top:1px solid var(--line-l);font-size:.86rem;color:var(--mute-l);max-width:440px}
+.panel{border-radius:28px;background:#FBF7F0;border:1px solid var(--line-l);box-shadow:0 40px 80px -40px rgba(12,11,10,.28);padding:clamp(26px,3.4vw,44px)}
+.row + .row{margin-top:30px}
+.row__top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px}
+.row__lab{font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute-l)}
+.row__val{font-family:var(--serif);font-size:clamp(1.7rem,1.3rem + 1.2vw,2.4rem);line-height:1;color:var(--mute-l);white-space:nowrap}
+.row__bar{position:relative;height:16px;border-radius:999px;background:rgba(12,11,10,.07);overflow:hidden}
+.row__fill{position:absolute;inset:0 auto 0 0;border-radius:999px;transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .3s}
+.row--old .row__fill{width:100%;background:rgba(12,11,10,.22)}
+.row--new .row__fill{width:45.584%;background:var(--champ-grad);transition-delay:.9s}
+.row--new .row__lab{color:var(--champ-lo)}
+.row--new .row__val{font-size:clamp(2.4rem,1.7rem + 2vw,3.5rem);color:var(--ink)}
+.cmp.on .row__fill{transform:scaleX(1)}
+.row__tag{position:absolute;top:50%;left:calc(45.584% + 12px);transform:translateY(-50%);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-l);opacity:0;transition:opacity .6s ease 2s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.stat{border-radius:18px;background:var(--ink);color:var(--ivory);padding:22px 22px 24px}
+.stat p{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute-d)}
+.stat b{display:block;margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,1.6rem + 1.6vw,3rem);line-height:1;color:var(--champ)}
 
 /* oferta: tíquete */
 .offer__head{text-align:center;margin-bottom:clamp(44px,5vw,64px)}
-.ticket{position:relative;display:grid;grid-template-columns:1.15fr .85fr;max-width:1000px;margin:0 auto;color:var(--ink);filter:drop-shadow(0 40px 70px rgba(0,0,0,.6));transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.ticket{position:relative;display:grid;grid-template-columns:1.05fr .95fr;max-width:1040px;margin:0 auto;color:var(--ink);filter:drop-shadow(0 40px 70px rgba(0,0,0,.6));transform-style:preserve-3d;transition:transform .5s var(--ease)}
 .ticket__a,.ticket__b{position:relative;overflow:hidden;background:var(--ivory)}
 .ticket__a{padding:clamp(30px,4vw,52px);border-radius:28px 0 0 28px;-webkit-mask:radial-gradient(circle 18px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 18px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
 .ticket__b{padding:clamp(30px,4vw,52px) clamp(26px,3.4vw,44px);border-radius:0 28px 28px 0;background:linear-gradient(170deg,#F6EAD6,#E6D2B2);display:flex;flex-direction:column;justify-content:center;text-align:center;border-left:2px dashed rgba(12,11,10,.22);-webkit-mask:radial-gradient(circle 18px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 18px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 18px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
 .ticket__b::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:sheen 5s ease-in-out infinite;pointer-events:none}
-.ticket h3{font-family:var(--serif);font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);line-height:1.05;margin-bottom:28px;padding-right:80px}
+.ticket h3{font-family:var(--serif);font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);line-height:1.05;margin-bottom:28px}
 .checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
 .checks li{display:flex;gap:12px;align-items:center;font-weight:600;font-size:.98rem;line-height:1.35}
 .checks .ico{width:24px;height:24px;padding:5px;border-radius:50%;background:var(--ink);color:var(--champ)}
-.seal{position:absolute;top:22px;right:22px;width:96px;animation:spin 40s linear infinite}
 .price__by{font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute-l)}
 .price__big{display:block;margin:6px 0 8px;font-family:var(--serif);font-size:clamp(3.4rem,2.4rem + 3.6vw,5.4rem);line-height:.95;letter-spacing:-.02em}
 .price__cash{font-size:1.04rem}
 .price__cash strong{font-weight:800}
 .price__pl{margin:18px auto 26px;padding:9px 16px;border-radius:999px;border:1px solid rgba(12,11,10,.2);font-family:var(--serif);font-style:italic;font-size:1.15rem}
-.ticket .btn{width:100%}
+.ticket .btn{width:100%;white-space:nowrap;font-size:.8rem;letter-spacing:.04em;padding-left:24px}
 
 /* quem sou eu */
 .about{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(40px,6vw,90px);align-items:center}
@@ -247,7 +243,7 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .final__bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(.3) brightness(.5);animation:kb 22s ease-in-out infinite alternate}
 .final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 80% at 50% 50%,rgba(12,11,10,.72),rgba(12,11,10,.95))}
 .final h2{max-width:980px;margin:0 auto;font-family:var(--serif);font-size:clamp(2rem,1.2rem + 3vw,3.9rem);line-height:1.06}
-.final .btn{margin-top:44px;max-width:640px}
+.final .btn{margin-top:44px;white-space:nowrap}
 
 .foot{padding:50px 0 44px;border-top:1px solid var(--line-c);text-align:center;color:var(--mute-d);font-size:.9rem}
 .foot img{width:118px;margin:0 auto 18px}
@@ -263,14 +259,18 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .js [data-r]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
 .js [data-r="mask"]{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
 .js [data-r="img"]{opacity:1;transform:none;clip-path:inset(12% 12% 12% 12% round 30px);transition:clip-path 1.4s var(--ease)}
+.js [data-r="dra"]{opacity:0;transform:translateX(40px);transition:opacity 1.4s var(--ease),transform 1.6s var(--ease)}
 .js [data-r].on{opacity:1;transform:none;clip-path:inset(-20% -20% -20% -20%)}
 .paused,.paused *{animation-play-state:paused!important}
 
 @media (max-width:980px){
-  .hero__grid,.learn,.help,.about{grid-template-columns:1fr}
-  .hero__media{order:-1;justify-self:center;width:min(78%,360px);margin-bottom:10px}
-  .learn__side{position:static}
-  .learn__ph{display:none}
+  .help,.about,.cmp,.learn__head{grid-template-columns:1fr}
+  .learn__head{gap:0}.learn__head .lead{margin-top:22px}
+  .cards{grid-template-columns:1fr 1fr}
+  .hero{min-height:0;flex-direction:column;align-items:stretch;padding-top:10px}
+  .hero::after{background:linear-gradient(0deg,var(--ink) 0%,transparent 30%)}
+  .hero__dra{position:relative;right:auto;bottom:auto;height:auto;width:min(420px,88%);margin:0 auto -70px;z-index:0}
+  .hero__dra img{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%)}
   .spec__head{grid-template-columns:1fr;gap:0}
   .spec__head .lead{margin-top:22px}
   .spec{grid-template-columns:1fr 1fr}
@@ -285,10 +285,14 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
   .hero{padding-top:28px}
   .hero__content{text-align:left}
   .hero__logo{width:96px;margin-bottom:22px}
-  .mini{left:-12%;width:40%}
-  .hero__media{width:min(70%,300px)}
-  .arch{aspect-ratio:4/4.6}
-  .ring{inset:-14px -14px auto}
+  .hero__dra{width:min(330px,84%);margin-bottom:-56px}
+  .cards{grid-template-columns:1fr}
+  .card__b{min-height:0}
+  .stats{grid-template-columns:1fr}
+  .row__top{flex-direction:column;align-items:flex-start;gap:6px}
+  .ticket .btn{font-size:.72rem;letter-spacing:.02em;padding-left:18px;gap:10px}
+  .ticket__b{padding-left:18px;padding-right:18px}
+  .final .btn{white-space:normal}
   .btn{width:100%;padding-left:22px;min-height:60px}
   .band{padding:14px 0}
   .spec{grid-template-columns:1fr}
@@ -298,19 +302,12 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
   .spec__it p{font-size:1.7rem}
   .future{flex-direction:column;align-items:flex-start;gap:16px}
   .future__line{width:100%;flex:none}
-  .idx li{grid-template-columns:52px 1fr 22px;gap:12px;padding:20px 4px}
-  .idx__n{font-size:1.9rem}
   .who{flex-direction:column;align-items:flex-start;padding:22px}
   .tl__rail{left:21px}
   .mod{padding-left:58px}
   .mod__dot{left:0;width:42px;height:42px;font-size:1.1rem;top:12px}
   .mod summary{padding:18px;gap:12px}
   .mod__a p{padding:14px 18px 6px}
-  .cut__new{width:auto;min-width:0}
-  .cut__stats{grid-template-columns:1fr}
-  .cut__stat + .cut__stat{padding-left:0;border-left:0;border-top:1px solid var(--line-l);margin-top:30px}
-  .ticket h3{padding-right:76px}
-  .seal{width:72px;top:18px;right:16px}
   .checks{grid-template-columns:1fr}
   .about__frame{inset:16px -10px -16px 16px}
   .sticky{display:block}
@@ -338,17 +335,14 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 <div class="strip"><div class="wrap"><span><b>Dra. Lulma Bhering</b> <span class="champ">| Pequenas Cirurgias</span></span><span>CRM-MG 71176 · RQE 50890</span></div></div>
 
 <header class="hero" id="topo">
+  <span class="hero__lines" aria-hidden="true"></span>
+  <div class="hero__dra" data-r="dra"><span class="hero__glow"></span><span class="ring" aria-hidden="true"></span><span class="ring ring--2" aria-hidden="true"></span><img src="/pv-pptformacaopczv2/dra-recorte.webp" alt="Dra. Lulma Bhering" width="1000" height="1204" fetchpriority="high"/></div>
   <div class="wrap hero__grid">
     <div class="hero__content">
       <img class="hero__logo" src="/pv-pptformacaopczv2/logo.webp" alt="Dra. Lulma Bhering" width="373" height="166" data-r style="--d:0"/>
       <h1 data-r style="--d:1" id="h1">Médico, se o investimento foi o que impediu você de ingressar na Black November das Pequenas Cirurgias que fiz em novembro, <span class="hl__wrap"><span class="hl">veja esta nova oportunidade.</span><svg class="stitch" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12 C 80 6, 160 16, 240 10 S 360 8, 398 11"/><line x1="40" y1="2" x2="52" y2="20"/><line x1="100" y1="2" x2="112" y2="20"/><line x1="160" y1="2" x2="172" y2="20"/><line x1="220" y1="2" x2="232" y2="20"/><line x1="280" y1="1" x2="292" y2="19"/><line x1="340" y1="1" x2="352" y2="19"/></svg></span></h1>
       <p class="hero__sub" data-r style="--d:2">Liberei a minha <strong>Formação Intermediária em Pequenas Cirurgias</strong>, 100% focada na técnica cirúrgica, por menos da metade do valor da Black November.</p>
       <a class="btn" href="#oferta" data-r style="--d:3">CLIQUE AQUI E FAÇA A SUA INSCRIÇÃO<span class="btn__go"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
-    </div>
-    <div class="hero__media" data-r="img">
-      <span class="ring" aria-hidden="true"></span>
-      <div class="arch"><img src="/pv-pptformacaopczv2/dra-recorte.webp" alt="Dra. Lulma Bhering" width="1000" height="1204" fetchpriority="high"/></div>
-      <div class="mini" aria-hidden="true"><img src="/pv-pptformacaopczv2/galeria-3.webp" alt="" width="720" height="1280"/></div>
     </div>
   </div>
 </header>
@@ -378,27 +372,26 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 </section>
 
 <section class="sec">
-  <div class="wrap learn">
-    <div class="learn__side">
-      <p class="eyebrow" data-r>Formação Intermediária</p>
-      <h2 class="h2" data-r="mask">O que você vai <em>aprender?</em></h2>
+  <div class="wrap">
+    <div class="learn__head">
+      <div>
+        <p class="eyebrow" data-r>Formação Intermediária</p>
+        <h2 class="h2" data-r="mask">O que você vai <em>aprender?</em></h2>
+      </div>
       <p class="lead" data-r style="--d:1">Da preparação do procedimento ao pós-operatório, com treinamento de suturas e demonstrações de pequenas cirurgias em pacientes reais.</p>
-      <div class="learn__ph" data-r="img"><img src="/pv-pptformacaopczv2/galeria-5.webp" alt="Dra. Lulma em procedimento" width="720" height="960" loading="lazy"/></div>
     </div>
-    <div>
-      <ol class="idx">
-        <li data-r style="--d:0"><span class="idx__n">01</span><h3>Exérese de cisto epidérmico</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
-        <li data-r style="--d:1"><span class="idx__n">02</span><h3>Exérese de lipoma</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
-        <li data-r style="--d:2"><span class="idx__n">03</span><h3>Lobuloplastia de orelha</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
-        <li data-r style="--d:0"><span class="idx__n">04</span><h3>Exérese e biópsia de nevo</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
-        <li data-r style="--d:1"><span class="idx__n">05</span><h3>Shaving de acrocórdons</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
-        <li data-r style="--d:2"><span class="idx__n">06</span><h3>Eletrocauterização de nevo rubi</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
-        <li data-r style="--d:0"><span class="idx__n">07</span><h3>Exérese de ceratose seborreica</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
-        <li data-r style="--d:1"><span class="idx__n">08</span><h3>Infiltração em queloide</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
-        <li data-r style="--d:2"><span class="idx__n">09</span><h3>Cantoplastia / unha encravada do quinto quirodáctilo</h3><svg class="ico"><use href="#i-arrow"/></svg></li>
-      </ol>
-      <div class="who" data-r><svg class="ico"><use href="#i-user"/></svg><p>Para médicos que estão começando do zero ou já realizam pequenas cirurgias e desejam refinar suas técnicas.</p></div>
-    </div>
+    <ol class="cards">
+      <li class="card" data-r style="--d:0"><div class="card__ph"><img src="/pv-pptformacaointermediariav1/img/proc-1.webp" alt="Exérese de cisto epidérmico" width="900" height="600" loading="lazy"/><span class="card__n">01</span></div><div class="card__b"><h3>Exérese de cisto epidérmico</h3><svg class="ico"><use href="#i-arrow"/></svg></div></li>
+      <li class="card" data-r style="--d:1"><div class="card__ph"><img src="/pv-pptformacaointermediariav1/img/proc-2.webp" alt="Exérese de lipoma" width="900" height="600" loading="lazy"/><span class="card__n">02</span></div><div class="card__b"><h3>Exérese de lipoma</h3><svg class="ico"><use href="#i-arrow"/></svg></div></li>
+      <li class="card" data-r style="--d:2"><div class="card__ph"><img src="/pv-pptformacaointermediariav1/img/proc-3.webp" alt="Lobuloplastia de orelha" width="900" height="600" loading="lazy"/><span class="card__n">03</span></div><div class="card__b"><h3>Lobuloplastia de orelha</h3><svg class="ico"><use href="#i-arrow"/></svg></div></li>
+      <li class="card" data-r style="--d:0"><div class="card__ph"><img src="/pv-pptformacaointermediariav1/img/proc-4.webp" alt="Exérese e biópsia de nevo" width="900" height="600" loading="lazy"/><span class="card__n">04</span></div><div class="card__b"><h3>Exérese e biópsia de nevo</h3><svg class="ico"><use href="#i-arrow"/></svg></div></li>
+      <li class="card" data-r style="--d:1"><div class="card__ph"><img src="/pv-pptformacaointermediariav1/img/proc-5.webp" alt="Shaving de acrocórdons" width="900" height="600" loading="lazy"/><span class="card__n">05</span></div><div class="card__b"><h3>Shaving de acrocórdons</h3><svg class="ico"><use href="#i-arrow"/></svg></div></li>
+      <li class="card" data-r style="--d:2"><div class="card__ph"><img src="/pv-pptformacaointermediariav1/img/proc-6.webp" alt="Eletrocauterização de nevo rubi" width="900" height="600" loading="lazy"/><span class="card__n">06</span></div><div class="card__b"><h3>Eletrocauterização de nevo rubi</h3><svg class="ico"><use href="#i-arrow"/></svg></div></li>
+      <li class="card" data-r style="--d:0"><div class="card__ph"><img src="/pv-pptformacaointermediariav1/img/proc-7.webp" alt="Exérese de ceratose seborreica" width="900" height="600" loading="lazy"/><span class="card__n">07</span></div><div class="card__b"><h3>Exérese de ceratose seborreica</h3><svg class="ico"><use href="#i-arrow"/></svg></div></li>
+      <li class="card" data-r style="--d:1"><div class="card__ph"><img src="/pv-pptformacaointermediariav1/img/proc-8.webp" alt="Infiltração em queloide" width="900" height="600" loading="lazy"/><span class="card__n">08</span></div><div class="card__b"><h3>Infiltração em queloide</h3><svg class="ico"><use href="#i-arrow"/></svg></div></li>
+      <li class="card" data-r style="--d:2"><div class="card__ph"><img src="/pv-pptformacaointermediariav1/img/proc-9.webp" alt="Cantoplastia / unha encravada do quinto quirodáctilo" width="900" height="600" loading="lazy"/><span class="card__n">09</span></div><div class="card__b"><h3>Cantoplastia / unha encravada do quinto quirodáctilo</h3><svg class="ico"><use href="#i-arrow"/></svg></div></li>
+    </ol>
+    <div class="who" data-r><svg class="ico"><use href="#i-user"/></svg><p>Para médicos que estão começando do zero ou já realizam pequenas cirurgias e desejam refinar suas técnicas.</p></div>
   </div>
 </section>
 
@@ -426,21 +419,20 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 </section>
 
 <section class="sec sec--ivory">
-  <div class="wrap">
-    <div class="cut__head">
-      <p class="eyebrow" data-r>Compare o investimento</p>
+  <div class="wrap cmp" data-r>
+    <div>
+      <p class="eyebrow">Compare o investimento</p>
       <h2 class="h2" data-r="mask">Menos da metade do investimento da <em>Black November.</em></h2>
-      <p class="lead" data-r style="--d:1">Uma formação mais enxuta, com foco na técnica cirúrgica.</p>
+      <p class="lead">Uma formação mais enxuta, com foco na técnica cirúrgica.</p>
+      <p class="cmp__note">Comparação entre produtos distintos, pelos valores à vista. A Formação Intermediária não inclui o combo nem acesso vitalício.</p>
     </div>
-    <div class="cut" data-r>
-      <div class="cut__lab"><span>Combo da Black November</span><b>R$ 5.697,00</b></div>
-      <div class="cut__bar" aria-hidden="true"><span class="cut__keep"></span><span class="cut__drop"></span><span class="cut__blade"></span></div>
-      <div class="cut__new"><span>Formação Intermediária</span><b data-count="2597" data-fmt="brl">R$ 2.597,00</b></div>
-      <div class="cut__stats">
-        <div class="cut__stat"><p>Diferença de investimento</p><b data-count="3100" data-fmt="brl">R$ 3.100,00</b></div>
-        <div class="cut__stat"><p>Investimento menor</p><b data-count="54.4" data-fmt="pct">54,4%</b></div>
+    <div class="panel">
+      <div class="row row--old"><div class="row__top"><span class="row__lab">Combo da Black November</span><b class="row__val">R$ 5.697,00</b></div><div class="row__bar" aria-hidden="true"><span class="row__fill"></span></div></div>
+      <div class="row row--new"><div class="row__top"><span class="row__lab">Formação Intermediária</span><b class="row__val" data-count="2597" data-fmt="brl">R$ 2.597,00</b></div><div class="row__bar" aria-hidden="true"><span class="row__fill"></span></div></div>
+      <div class="stats">
+        <div class="stat"><p>Diferença de investimento</p><b data-count="3100" data-fmt="brl">R$ 3.100,00</b></div>
+        <div class="stat"><p>Investimento menor</p><b data-count="54.4" data-fmt="pct">54,4%</b></div>
       </div>
-      <p class="cut__note">Comparação entre produtos distintos, pelos valores à vista. A Formação Intermediária não inclui o combo nem acesso vitalício.</p>
     </div>
   </div>
 </section>
@@ -453,7 +445,6 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
     </div>
     <div class="ticket" id="ticket" data-r>
       <div class="ticket__a">
-        <img class="seal" src="/pv-pptformacaopczv2/selo-7-dias.webp" alt="7 dias de garantia" width="600" height="600" loading="lazy"/>
         <h3>Formação On-line Intermediária em Pequenas Cirurgias</h3>
         <ul class="checks">
           <li><svg class="ico"><use href="#i-check"/></svg>100% on-line</li>
