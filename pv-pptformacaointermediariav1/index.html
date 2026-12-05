@@ -103,8 +103,8 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 @media (min-width:981px){.hero__content{max-width:min(600px,calc(56vw - 76px))}}
 
 /* faixa de sutura (benefícios correndo) */
-.band-clip{position:relative;z-index:2;overflow:hidden;margin-top:-30px;padding:30px 0 40px;margin-bottom:-40px}
-.band{position:relative;z-index:2;background:var(--champ-grad);color:var(--ink);transform:rotate(-1.6deg);margin:0 -20px;padding:18px 0;box-shadow:0 20px 50px -20px rgba(0,0,0,.8);overflow:hidden}
+.band-clip{position:relative;z-index:2;overflow:hidden;margin-top:-26px;padding:26px 0;background:linear-gradient(180deg,transparent 50%,var(--ivory) 50%)}
+.band{position:relative;z-index:2;background:var(--champ-grad);color:var(--ink);transform:rotate(-1.6deg);margin:0 -20px;padding:18px 0;overflow:hidden}
 .band__track{display:flex;width:max-content;animation:marq 38s linear infinite}
 .band__track span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-family:var(--title);font-size:clamp(1.4rem,1.1rem + 1.2vw,2.2rem);line-height:1;white-space:nowrap}
 .band__track svg{width:22px;height:22px}
@@ -252,11 +252,9 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .sticky .btn__go{width:40px;height:40px}
 
 /* entradas (só com JS) */
-.js [data-r]{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
-.js [data-r="mask"]{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
-.js [data-r="img"]{opacity:1;transform:none;clip-path:inset(12% 12% 12% 12% round 30px);transition:clip-path 1.4s var(--ease)}
+.js [data-r]{opacity:0;transform:translateY(22px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:calc(var(--d,0) * 50ms)}
 .js [data-r="dra"]{opacity:0;transform:translateX(40px);transition:opacity 1.4s var(--ease),transform 1.6s var(--ease)}
-.js [data-r].on{opacity:1;transform:none;clip-path:inset(-20% -20% -20% -20%)}
+.js [data-r].on{opacity:1;transform:none}
 .paused,.paused *{animation-play-state:paused!important}
 
 @media (max-width:980px){
@@ -288,7 +286,7 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
   .ticket__b{padding-left:18px;padding-right:18px}
   .final .btn{white-space:normal}
   .btn{width:100%;padding-left:22px;min-height:60px}
-  .band{padding:14px 0}
+  .band{padding:14px 0}.band-clip{margin-top:-12px;padding:12px 0}
   .spec{grid-template-columns:1fr}
   .spec__it{min-height:0;gap:22px;flex-direction:row;align-items:center;justify-content:flex-start;padding:20px}
   .spec__top{gap:14px}
@@ -307,7 +305,7 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
   .sticky{display:block}
   .foot{padding-bottom:110px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r]{opacity:1;transform:none;clip-path:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r]{opacity:1;transform:none}}
 
 /* tipografia: Manrope nos títulos, Inter no restante */
 em{font-style:normal}
@@ -550,23 +548,14 @@ h1,h2,h3,.about__name,.mod__t{font-family:var(--title)}
 <div class="sticky" id="sticky"><a class="btn" href="#oferta">QUERO COMEÇAR NAS PEQUENAS CIRURGIAS<span class="btn__go"><svg class="ico"><use href="#i-arrow"/></svg></span></a></div>
 
 <script>
-/* entradas: acende ao entrar, apaga ao sair inteiro (repete quando volta) */
+/* entradas: acendem uma vez e ficam */
 (function(){
-  var els=[].slice.call(document.querySelectorAll('[data-r]'));
-  function liga(e){if(e.classList.contains('on'))return;e.classList.add('on');contar(e)}
+  var els=[].slice.call(document.querySelectorAll('[data-r],.cmp'));
+  function liga(e){e.classList.add('on')}
   if(!('IntersectionObserver' in window)){els.forEach(liga);return}
-  var a=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)liga(e.target)})},{rootMargin:'0px 0px -8% 0px'});
-  var b=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)e.target.classList.remove('on')})});
-  els.forEach(function(e){a.observe(e);b.observe(e)});
-  addEventListener('scroll',function(){if(innerHeight+scrollY<document.documentElement.scrollHeight-4)return;els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)liga(e)})},{passive:true});
-  function contar(el){
-    [].forEach.call(el.querySelectorAll('[data-count]'),function(n){
-      var alvo=+n.getAttribute('data-count'),f=n.getAttribute('data-fmt'),t0=null,dur=1600,vez=(n.__v||0)+1;n.__v=vez;
-      function fmt(v){return f==='pct'?v.toFixed(1).replace('.',',')+'%':f==='int'?Math.round(v).toLocaleString('pt-BR'):'R$ '+Math.round(v).toLocaleString('pt-BR')+',00'}
-      function p(t){if(n.__v!==vez)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur);n.textContent=fmt(k<1?alvo*(1-Math.pow(1-k,3)):alvo);if(k<1)requestAnimationFrame(p)}
-      requestAnimationFrame(p);
-    });
-  }
+  var a=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){liga(e.target);a.unobserve(e.target)}})},{rootMargin:'0px 0px 40px 0px'});
+  els.forEach(function(e){a.observe(e)});
+  addEventListener('scroll',function(){els.forEach(function(e){if(!e.classList.contains('on')&&e.getBoundingClientRect().top<innerHeight){liga(e);a.unobserve(e)}})},{passive:true});
 })();
 /* grade: abre/fecha com altura animada */
 document.querySelectorAll('.mod').forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();if(d.open){d.classList.remove('is-open');setTimeout(function(){d.open=false},420)}else{d.open=true;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('is-open')})})}})});
@@ -577,7 +566,7 @@ document.querySelectorAll('.mod').forEach(function(d){d.querySelector('summary')
 /* animações param fora da tela */
 (function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting)})},{rootMargin:'120px'});document.querySelectorAll('.hero,.band,.sec,.final').forEach(function(s){io.observe(s)})})();
 /* CTA fixo no celular: depois do topo, some na oferta */
-(function(){var s=document.getElementById('sticky'),h=document.getElementById('topo'),o=document.getElementById('oferta');if(!('IntersectionObserver' in window))return;var a=false,b=false;function u(){s.classList.toggle('show',a&&!b)}new IntersectionObserver(function(e){a=!e[0].isIntersecting;u()}).observe(h);new IntersectionObserver(function(e){b=e[0].isIntersecting;u()}).observe(o)})();
+(function(){var s=document.getElementById('sticky'),h=document.getElementById('topo'),o=document.getElementById('oferta');if(!('IntersectionObserver' in window))return;var a=false,b=false;function u(){s.classList.toggle('show',a&&!b)}new IntersectionObserver(function(e){a=!e[0].isIntersecting;u()}).observe(h);var v=new Set(),f=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target)});b=v.size>0;u()});[o,document.querySelector('.final'),document.querySelector('.foot')].forEach(function(x){x&&f.observe(x)})})();
 /* UTMs da visita seguem nos links de saída */
 (function(){var p=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','fbclid','src','sck'],u=[];k.forEach(function(x){var v=p.get(x);if(v)u.push([x,v])});if(!u.length)return;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):|wa\.me/i.test(h))return;try{var r=new URL(h,location.href);u.forEach(function(x){if(!r.searchParams.has(x[0]))r.searchParams.set(x[0],x[1])});a.setAttribute('href',r.toString())}catch(_){}})})();
 </script>
