@@ -276,7 +276,8 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 @media (max-width:640px){
   .wrap{padding:0 20px}
   .strip .wrap{justify-content:center;text-align:center;letter-spacing:.14em}
-  .hero__foto{width:100%;margin:0 0 52px;border-width:0 0 1px;border-radius:0}
+  .hero__foto{width:min(420px,calc(100% - 40px));aspect-ratio:35/39;margin:16px auto 30px;border-radius:20px}
+  .hero__foto img{object-position:50% 39%;animation:none}
   .hero__content{text-align:left}
   .hero__logo{width:96px;margin-bottom:22px}
   .cards{grid-template-columns:1fr}
