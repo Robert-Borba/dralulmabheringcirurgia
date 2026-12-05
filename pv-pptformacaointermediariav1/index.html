@@ -270,11 +270,12 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
   .learn__head{gap:0}.learn__head .lead{margin-top:22px}
   .cards{grid-template-columns:1fr 1fr}
   .hero{min-height:0;flex-direction:column;align-items:stretch;padding-top:0}
-  .hero__foto{position:relative;top:auto;right:auto;bottom:auto;width:min(520px,calc(100% - 40px));aspect-ratio:4/5;margin:24px auto 58px;border:1px solid rgba(213,180,141,.45);border-radius:24px;isolation:isolate}
-  .mural{-webkit-mask-image:none;mask-image:none;gap:6px}
+  .hero__foto{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:min(97vw,640px);margin:0 0 30px;isolation:isolate}
+  .mural{gap:6px;background:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 58%,transparent 97%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 58%,transparent 97%)}
+  .mural::after{background:radial-gradient(46% 52% at 50% 48%,rgba(12,11,10,.55),rgba(12,11,10,.2) 62%,transparent 100%)}
   .mural__fita img{margin-bottom:6px}
-  .hero__ela{left:49%;max-width:96%;max-height:93%}
-  .hero__foto::after{-webkit-mask-image:none;mask-image:none;height:15%}
+  .hero__ela{left:49%;max-width:min(86%,560px);max-height:93%;filter:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 95%,transparent 100%),linear-gradient(180deg,#000 62%,rgba(0,0,0,.55) 82%,transparent 99%);mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 95%,transparent 100%),linear-gradient(180deg,#000 62%,rgba(0,0,0,.55) 82%,transparent 99%);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .hero__foto::after{display:none}
   .spec__head{grid-template-columns:1fr;gap:0}
   .spec__head .lead{margin-top:22px}
   .spec{grid-template-columns:1fr 1fr}
@@ -286,7 +287,7 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 @media (max-width:640px){
   .wrap{padding:0 20px}
   .strip .wrap{justify-content:center;text-align:center;letter-spacing:.14em}
-  .hero__foto{width:min(420px,calc(100% - 40px));aspect-ratio:35/39;margin:16px auto 30px;border-radius:20px}
+  .hero__foto{margin-bottom:18px}
   .hero__content{text-align:left}
   .hero__logo{width:96px;margin-bottom:22px}
   .cards{grid-template-columns:1fr}
