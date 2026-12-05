@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0C0B0A"/>
 <link rel="preload" href="/pv-pptformacaointermediariav1/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/fontes/inter.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="preload" href="/pv-pptformacaointermediariav1/img/hero-cirurgia.webp" as="image"/>
+<link rel="preload" href="/pv-pptformacaointermediariav1/img/dra-cirurgia.webp" as="image"/>
 <script>(function(w,d){w.dataLayer=w.dataLayer||[];var ok=false;function gtm(){if(ok)return;ok=true;w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-MCPSS89T';d.head.appendChild(j);['scroll','touchstart','pointerdown','keydown','mousemove'].forEach(function(e){w.removeEventListener(e,gtm,{passive:true})})}['scroll','touchstart','pointerdown','keydown','mousemove'].forEach(function(e){w.addEventListener(e,gtm,{passive:true,once:true})});w.addEventListener('load',function(){setTimeout(gtm,2000)})})(window,document);</script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -97,9 +97,17 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
 .hero__sub strong{color:var(--ivory);font-weight:700;background:linear-gradient(transparent 62%,rgba(213,180,141,.35) 62%)}
 .hero .btn{margin-top:38px}
 /* foto da cirurgia: coluna inteira à direita, borda reta com fio champanhe */
-.hero__foto{position:absolute;z-index:-2;top:0;right:0;bottom:0;width:min(44vw,700px);overflow:hidden;border-left:1px solid rgba(213,180,141,.55);pointer-events:none}
-.hero__foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%;transform-origin:68% 32%;animation:aproxima 14s ease-in-out infinite alternate}
-@keyframes aproxima{from{transform:scale(1)}to{transform:scale(1.045)}}
+.hero__foto{position:absolute;z-index:-2;top:0;right:0;bottom:0;width:min(49vw,820px);overflow:hidden;pointer-events:none}
+.mural{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:hidden;background:#050404;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.mural__col{position:relative;overflow:hidden}
+.mural__fita{position:absolute;top:0;left:0;width:100%;animation:sobe 46s linear infinite;will-change:transform}
+.mural__col:nth-child(2) .mural__fita{animation-duration:58s;animation-direction:reverse}
+.mural__col:nth-child(3) .mural__fita{animation-duration:52s;animation-delay:-17s}
+.mural__fita img{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;margin-bottom:8px;border:1px solid rgba(213,180,141,.2)}
+@keyframes sobe{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-33.33333%,0)}}
+.mural::after{content:"";position:absolute;inset:0;background:radial-gradient(46% 52% at 56% 44%,rgba(12,11,10,.58),rgba(12,11,10,.2) 60%,transparent 100%),linear-gradient(180deg,rgba(12,11,10,.75),transparent 20%,transparent 66%,var(--ink) 97%)}
+.hero__ela{position:absolute;bottom:0;left:51.5%;transform:translateX(-50%);width:auto;height:auto;max-width:94%;max-height:92%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 9%,#000 22%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 9%,#000 22%);filter:drop-shadow(0 0 34px rgba(0,0,0,.6))}
+.hero__foto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,transparent,rgba(12,11,10,.82) 70%,var(--ink));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
 @media (min-width:981px){.hero__content{max-width:min(600px,calc(56vw - 76px))}}
 
 /* faixa de sutura (benefícios correndo) */
@@ -262,7 +270,11 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
   .learn__head{gap:0}.learn__head .lead{margin-top:22px}
   .cards{grid-template-columns:1fr 1fr}
   .hero{min-height:0;flex-direction:column;align-items:stretch;padding-top:0}
-  .hero__foto{position:relative;top:auto;right:auto;bottom:auto;width:min(520px,calc(100% - 40px));aspect-ratio:4/5;margin:24px auto 58px;border:1px solid rgba(213,180,141,.45);border-radius:24px}
+  .hero__foto{position:relative;top:auto;right:auto;bottom:auto;width:min(520px,calc(100% - 40px));aspect-ratio:4/5;margin:24px auto 58px;border:1px solid rgba(213,180,141,.45);border-radius:24px;isolation:isolate}
+  .mural{-webkit-mask-image:none;mask-image:none;gap:6px}
+  .mural__fita img{margin-bottom:6px}
+  .hero__ela{left:49%;max-width:96%;max-height:93%}
+  .hero__foto::after{-webkit-mask-image:none;mask-image:none;height:15%}
   .spec__head{grid-template-columns:1fr;gap:0}
   .spec__head .lead{margin-top:22px}
   .spec{grid-template-columns:1fr 1fr}
@@ -275,7 +287,6 @@ h1,h2,h3{text-wrap:balance;font-weight:400}
   .wrap{padding:0 20px}
   .strip .wrap{justify-content:center;text-align:center;letter-spacing:.14em}
   .hero__foto{width:min(420px,calc(100% - 40px));aspect-ratio:35/39;margin:16px auto 30px;border-radius:20px}
-  .hero__foto img{object-position:50% 39%;animation:none}
   .hero__content{text-align:left}
   .hero__logo{width:96px;margin-bottom:22px}
   .cards{grid-template-columns:1fr}
@@ -362,7 +373,14 @@ h1,h2,h3,.about__name,.mod__t{font-family:var(--title)}
 
 <header class="hero" id="topo">
   <span class="hero__lines" aria-hidden="true"></span>
-  <div class="hero__foto" data-r="dra"><img src="/pv-pptformacaointermediariav1/img/hero-cirurgia.webp" alt="Dra. Lulma Bhering realizando um procedimento de pequena cirurgia" width="1178" height="2096" fetchpriority="high"/></div>
+  <div class="hero__foto" data-r="dra">
+    <div class="mural" aria-hidden="true">
+      <div class="mural__col"><div class="mural__fita"><img src="/pv-pptformacaointermediariav1/img/grade-2.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-6.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-9.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-4.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-2.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-6.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-9.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-4.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-2.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-6.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-9.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-4.webp" alt="" width="360" height="480" decoding="async"/></div></div>
+      <div class="mural__col"><div class="mural__fita"><img src="/pv-pptformacaointermediariav1/img/grade-3.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-8.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-1.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-7.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-3.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-8.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-1.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-7.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-3.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-8.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-1.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-7.webp" alt="" width="360" height="480" decoding="async"/></div></div>
+      <div class="mural__col"><div class="mural__fita"><img src="/pv-pptformacaointermediariav1/img/grade-5.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-4.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-2.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-8.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-5.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-4.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-2.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-8.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-5.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-4.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-2.webp" alt="" width="360" height="480" decoding="async"/><img src="/pv-pptformacaointermediariav1/img/grade-8.webp" alt="" width="360" height="480" decoding="async"/></div></div>
+    </div>
+    <img class="hero__ela" src="/pv-pptformacaointermediariav1/img/dra-cirurgia.webp" alt="Dra. Lulma Bhering realizando um procedimento de pequena cirurgia" width="1300" height="1377" fetchpriority="high"/>
+  </div>
   <div class="wrap hero__grid">
     <div class="hero__content">
       <h1 data-r style="--d:1" id="h1">Médico, se o investimento foi o que impediu você de ingressar na Black November das Pequenas Cirurgias que fiz em novembro, <span class="hl__wrap"><span class="hl">veja esta nova oportunidade.</span><svg class="stitch" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12 C 80 6, 160 16, 240 10 S 360 8, 398 11"/><line x1="40" y1="2" x2="52" y2="20"/><line x1="100" y1="2" x2="112" y2="20"/><line x1="160" y1="2" x2="172" y2="20"/><line x1="220" y1="2" x2="232" y2="20"/><line x1="280" y1="1" x2="292" y2="19"/><line x1="340" y1="1" x2="352" y2="19"/></svg></span></h1>
