@@ -357,6 +357,27 @@ h1,h2,h3,.about__name,.mod__t{font-family:var(--title)}
 .row--new .row__fill{width:38.29%}
 @media (max-width:640px){.hero h1{font-size:min(1.8rem,6.5vw)}.strip b,.strip .champ{display:block}.hero .btn{white-space:nowrap;font-size:.72rem;letter-spacing:.03em;padding-left:22px;gap:10px}}
 @media (max-width:360px){.hero .btn{font-size:.6rem;letter-spacing:0;padding-left:14px;gap:6px}}
+/* Pré-checkout (formulário da Iducali antes do Hotmart) */
+.pre{width:min(460px,calc(100% - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;border:1px solid rgba(213,180,141,.45);border-radius:24px;background:radial-gradient(90% 55% at 50% 0%,rgba(213,180,141,.16),transparent 70%),var(--ink-2);color:var(--ivory);box-shadow:0 40px 90px -24px rgba(0,0,0,.8);overflow:auto;overscroll-behavior:contain}
+.pre::backdrop{background:rgba(8,7,6,.8);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.pre[open]{animation:prein .3s var(--ease)}
+@keyframes prein{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.pre__in{position:relative;padding:44px 28px 22px}
+.pre__x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--mute-d);font-size:1.6rem;line-height:1;cursor:pointer}
+.pre__x:hover{color:var(--ivory);background:rgba(255,255,255,.07)}
+.pre h2{margin:0 0 8px;font-family:var(--title);font-weight:700;font-size:1.55rem;line-height:1.2;letter-spacing:-.02em;text-align:center}
+.pre__sub{margin:0 0 22px;color:#CFC6B9;font-size:.9rem;line-height:1.5;text-align:center;text-wrap:balance}
+.pre__f{margin-bottom:13px}
+.pre__f label{display:block;margin-bottom:6px;color:var(--champ-hi);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.pre__f input{width:100%;padding:13px 14px;border:1px solid rgba(244,237,226,.18);border-radius:12px;background:rgba(244,237,226,.06);color:var(--ivory);font:inherit;font-size:16px;outline:none;transition:border-color .15s,background .15s}
+.pre__f input::placeholder{color:rgba(244,237,226,.4)}
+.pre__f input:focus{border-color:var(--champ);background:rgba(244,237,226,.1)}
+.pre__f input[aria-invalid="true"]{border-color:#E58A8A}
+.pre .btn{width:100%;margin-top:8px;justify-content:space-between;text-align:left;font-size:.76rem}
+.pre .btn[disabled]{opacity:.7;cursor:wait}
+.pre__err{display:none;margin-top:6px;padding:10px 12px;border:1px solid rgba(229,138,138,.45);border-radius:10px;background:rgba(229,138,138,.12);font-size:.84rem;line-height:1.45}
+.pre__foot{margin-top:16px;color:var(--mute-d);font-size:.68rem;text-align:center}
+@media (max-width:380px){.pre__in{padding:40px 18px 18px}.pre .btn{font-size:.66rem;gap:10px;padding-left:18px}}
 </style>
 </head>
 <body>
@@ -511,7 +532,7 @@ h1,h2,h3,.about__name,.mod__t{font-family:var(--title)}
         <span class="price__big">R$ 268,59</span>
         <p class="price__cash">ou <strong>R$ 2.597,00 à vista</strong></p>
         <p class="price__pl">Menos que o valor de 3 plantões.*</p>
-        <a class="btn btn--dark" href="#" data-link-pendente>CLIQUE AQUI E FAÇA A SUA INSCRIÇÃO<span class="btn__go"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
+        <a class="btn btn--dark" href="https://pay.hotmart.com/I101837866V?off=57ank80h&amp;checkoutMode=10" data-pre>CLIQUE AQUI E FAÇA A SUA INSCRIÇÃO<span class="btn__go"><svg class="ico"><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
   </div>
@@ -593,6 +614,160 @@ document.querySelectorAll('.mod').forEach(function(d){d.querySelector('summary')
 (function(){var s=document.getElementById('sticky'),h=document.getElementById('topo'),o=document.getElementById('oferta');if(!('IntersectionObserver' in window))return;var a=false,b=false;function u(){s.classList.toggle('show',a&&!b)}new IntersectionObserver(function(e){a=!e[0].isIntersecting;u()}).observe(h);var v=new Set(),f=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target)});b=v.size>0;u()});[o,document.querySelector('.final'),document.querySelector('.foot')].forEach(function(x){x&&f.observe(x)})})();
 /* UTMs da visita seguem nos links de saída */
 (function(){var p=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','fbclid','src','sck'],u=[];k.forEach(function(x){var v=p.get(x);if(v)u.push([x,v])});if(!u.length)return;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):|wa\.me/i.test(h))return;try{var r=new URL(h,location.href);u.forEach(function(x){if(!r.searchParams.has(x[0]))r.searchParams.set(x[0],x[1])});a.setAttribute('href',r.toString())}catch(_){}})})();
+</script>
+<script>
+/* Pré-checkout: o botão da oferta abre o formulário da Iducali; enviado, segue para o Hotmart
+   com UTMs, lead_id e os dados preenchidos. */
+(function () {
+  var TRACK = 'https://sistema.iducali.com.br/backend/api/pixel/cgQBInPZhHNvpgn7/track';
+  var CHECKOUT = 'https://pay.hotmart.com/I101837866V?off=57ank80h&checkoutMode=10';
+  var FORM_SLUG = 'downsell---formacao-intermediaria';
+  var FORM_ID = '2c7ae65d-f8ca-4eaf-98bc-eb8d20a81f43';
+  var CHAVES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'iducali_source', 'iducali_ad_id', 'gclid', 'fbclid', 'xcod', 'sck', 'src'];
+  var ROTULO = 'FAZER PRÉ-INSCRIÇÃO GRATUITAMENTE';
+
+  // script da Iducali que guarda as UTMs da visita
+  var s = document.createElement('script');
+  s.src = 'https://sistema.iducali.com.br/backend/api/pixel/utms.js';
+  s.async = true;
+  s.setAttribute('data-iducali-safe', '');
+  s.setAttribute('data-iducali-prevent-subids', '');
+  document.head.appendChild(s);
+
+  function guardada(k) {
+    try {
+      var v = localStorage.getItem('idc' + k), exp = localStorage.getItem('idc' + k + '_exp');
+      return v && exp && new Date(exp) >= new Date() ? v : '';
+    } catch (e) { return ''; }
+  }
+  // UTMs: as do endereço; endereço limpo, as que a Iducali guardou
+  function utms() {
+    var pagina = new URLSearchParams(location.search), out = {};
+    CHAVES.forEach(function (k) { var v = pagina.get(k); if (v && v !== 'null' && v !== 'undefined') out[k] = v; });
+    if (!Object.keys(out).length) CHAVES.forEach(function (k) { var v = guardada(k); if (v) out[k] = v; });
+    return out;
+  }
+  function linkDoCheckout(lead, leadId) {
+    var base = CHECKOUT;
+    try { if (window._iducaliUtms && window._iducaliUtms.append) base = window._iducaliUtms.append(base); } catch (e) {}
+    var u = new URL(base), p = u.searchParams, t = utms();
+    Object.keys(t).forEach(function (k) { if (!p.has(k)) p.set(k, t[k]); });
+    if (leadId && !p.has('lead_id')) p.set('lead_id', String(leadId));
+    var sep = 'hQ21xR', pacote = [t.utm_source, t.utm_campaign, t.utm_medium, t.utm_content, t.utm_term].map(function (v) { return v || ''; }).join(sep);
+    if (pacote.split(sep).join('')) {
+      if (!p.has('xcod')) p.set('xcod', pacote);
+      if (!p.has('sck')) p.set('sck', pacote);
+      if (!p.has('src')) p.set('src', t.src || pacote);
+    }
+    var tel = lead.phone.replace(/\D/g, '');
+    if (!p.has('name')) p.set('name', lead.name);
+    if (!p.has('email')) p.set('email', lead.email);
+    if (!p.has('phoneac')) p.set('phoneac', tel.slice(0, 2));
+    if (!p.has('phonenumber')) p.set('phonenumber', tel.slice(2));
+    if (!p.has('phone')) p.set('phone', tel);
+    return u.toString();
+  }
+  function novoId() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+  }
+
+  var dlg = document.createElement('dialog');
+  if (!dlg.showModal) return; // navegador antigo: o botão vai direto para o checkout
+  dlg.className = 'pre';
+  dlg.setAttribute('aria-labelledby', 'pre-titulo');
+  dlg.innerHTML =
+    '<div class="pre__in">' +
+      '<button type="button" class="pre__x" aria-label="Fechar">&times;</button>' +
+      '<h2 id="pre-titulo">Estamos quase lá...</h2>' +
+      '<p class="pre__sub">Preencha os dados abaixo para finalizar sua pré-inscrição.</p>' +
+      '<form novalidate data-iducali-hosted-form="1">' +
+        '<div class="pre__f"><label for="pre-crm">CRM/ESTADO</label><input id="pre-crm" name="crm" type="text" required autocomplete="off" /></div>' +
+        '<div class="pre__f"><label for="pre-nome">Nome completo</label><input id="pre-nome" name="name" type="text" required autocomplete="name" /></div>' +
+        '<div class="pre__f"><label for="pre-email">E-mail</label><input id="pre-email" name="email" type="email" required autocomplete="email" /></div>' +
+        '<div class="pre__f"><label for="pre-whats">WhatsApp (Com DDD)</label><input id="pre-whats" name="phone" type="tel" placeholder="(11) 99999-9999" required maxlength="15" inputmode="numeric" autocomplete="tel" /></div>' +
+        '<div class="pre__err" role="alert"></div>' +
+        '<button type="submit" class="btn"><span class="pre__txt">' + ROTULO + '</span><span class="btn__go"><svg class="ico"><use href="#i-arrow"/></svg></span></button>' +
+      '</form>' +
+      '<p class="pre__foot">Protegido por iducali · Captura segura de leads</p>' +
+    '</div>';
+  document.body.appendChild(dlg);
+
+  var form = dlg.querySelector('form'), erro = dlg.querySelector('.pre__err'),
+      btn = form.querySelector('button[type=submit]'), txt = btn.querySelector('.pre__txt'), whats = form.elements.phone, enviando = false;
+
+  function solta() { enviando = false; btn.disabled = false; txt.textContent = ROTULO; }
+  function falha(msg, campo) {
+    erro.textContent = msg;
+    erro.style.display = 'block';
+    if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-pre]');
+    if (!a || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    erro.style.display = 'none';
+    solta();
+    if (!dlg.open) dlg.showModal();
+  });
+  dlg.querySelector('.pre__x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  // voltar do checkout: o navegador devolve a página como estava; fecha a janela e libera o botão
+  addEventListener('pageshow', function (e) { if (e.persisted) { solta(); if (dlg.open) dlg.close(); } });
+
+  whats.addEventListener('input', function () {
+    var d = this.value.replace(/\D/g, '').slice(0, 11);
+    this.value = d.length <= 2 ? (d ? '(' + d : '') : d.length <= 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2)
+      : d.length <= 10 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6) : '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  });
+  form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); erro.style.display = 'none'; });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (enviando) return;
+    erro.style.display = 'none';
+    var f = form.elements, crm = f.crm.value.trim(),
+        lead = { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim() };
+    if (!crm) return falha('Informe seu CRM e o estado.', f.crm);
+    if (!lead.name) return falha('Informe seu nome completo.', f.name);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) return falha('E-mail inválido.', f.email);
+    var tel = lead.phone.replace(/\D/g, '');
+    if (tel.length < 10 || tel.length > 11) return falha('WhatsApp inválido. Use o formato (XX) XXXXX-XXXX com DDD.', f.phone);
+    lead.crm = crm;
+    lead.custom_fields = { crm: crm };
+
+    enviando = true;
+    btn.disabled = true;
+    txt.textContent = 'Enviando...';
+    // sem resposta em 15 s: avisa e libera o botão
+    var ctl = window.AbortController ? new AbortController() : null;
+    var limite = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(TRACK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      credentials: 'omit',
+      signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({
+        event: 'lead', lead_data: lead,
+        url: location.href, parent_url: location.href, referrer: document.referrer,
+        utm_params: utms(), source: 'hosted_form', form_slug: FORM_SLUG, form_id: FORM_ID,
+        client_event_id: novoId(), timestamp: new Date().toISOString()
+      })
+    }).then(function (r) {
+      clearTimeout(limite);
+      if (!r.ok) throw new Error('Falha no envio (' + r.status + ')');
+      return r.json().catch(function () { return {}; });
+    }).then(function (b) {
+      if (b && b.lead_skipped_reason === 'missing_email') throw new Error('sem e-mail');
+      location.href = linkDoCheckout(lead, b && b.lead_id);
+    }).catch(function (err) {
+      clearTimeout(limite);
+      console.error('Pré-checkout:', err);
+      solta();
+      falha('Não foi possível enviar agora. Tente novamente em instantes.');
+    });
+  });
+})();
 </script>
 </body>
 </html>
